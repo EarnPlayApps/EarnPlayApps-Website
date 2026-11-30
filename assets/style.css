@@ -675,3 +675,38 @@ footer .brand-mark{width:42px;height:42px;flex-basis:42px}
 .card-launch-promo{display:inline-flex;align-items:center;width:max-content;max-width:100%;margin:9px 0 2px;padding:7px 11px;border:1px solid #e5c47788;border-radius:30px;background:linear-gradient(100deg,#d9a94d30,#fff0bd12);box-shadow:0 0 18px #d9a94d17;color:#ffe3a2;font-size:8px;font-weight:950;letter-spacing:.75px}
 .app-card .card-launch-promo{margin:7px 0 0}
 .store-card-content .card-launch-promo{margin:10px 0 2px}
+
+
+/* Premium campaign-style product launch promotion */
+.launch-campaign{position:relative;isolation:isolate;overflow:hidden;margin:0 0 34px;padding:clamp(20px,4vw,36px);border:1px solid #d5ad6580;border-radius:25px;background:radial-gradient(ellipse at 12% 8%,#d6ad6329,transparent 38%),radial-gradient(ellipse at 95% 90%,#c58b4525,transparent 40%),linear-gradient(125deg,#111a2b 0%,#252337 48%,#111a2b 100%);box-shadow:0 25px 70px #0007,inset 0 1px #fff3}
+.launch-campaign:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#c58b45,#fff0c0,#c58b45,transparent)}
+.campaign-glints{position:absolute;z-index:-1;right:4%;top:17%;color:#e8c77b22;font-size:clamp(25px,5vw,54px);letter-spacing:8px;transform:rotate(-13deg);pointer-events:none}
+.campaign-topline,.campaign-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e9cb91;font-size:9px;font-weight:950;letter-spacing:1.2px}
+.campaign-topline b{padding:7px 11px;border:1px solid #e2c27d66;border-radius:30px;background:#d0a14a19;color:#ffe6b0;font-size:8px}
+.campaign-main{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center;padding:30px 0 24px}
+.campaign-product{display:flex;flex-direction:column;align-items:flex-start}
+.campaign-app-icon{width:116px;height:116px;display:grid;place-items:center;margin-bottom:18px;border:1px solid #e7cc9666;border-radius:26px;background:linear-gradient(145deg,#ffffff18,#ffffff05);box-shadow:0 16px 40px #0006,inset 0 1px #fff4}
+.campaign-icon{display:block;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 10px 16px #0007)}
+.campaign-product-label{color:#d4b77e;font-size:9px;font-weight:900;letter-spacing:2px}
+.campaign-product h2{margin:5px 0 7px;color:#fff6e7;font-size:clamp(28px,4.5vw,43px);line-height:1.08;letter-spacing:-1.6px}
+.campaign-product p{max-width:360px;margin:0;color:#c2c0c5;font-size:13px}
+.campaign-stars{margin-top:18px;color:#e9c477;font-size:17px;letter-spacing:1px;text-shadow:0 0 18px #e5b95a55}
+.campaign-offer{position:relative;display:flex;flex-direction:column;align-items:center;padding:22px 20px;border:1px solid #e1bf7c77;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#e2b75a25,transparent 60%),linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 15px 40px #0004,inset 0 1px #fff3;text-align:center}
+.campaign-discount{width:106px;height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;clip-path:polygon(50% 0%,61% 10%,75% 3%,81% 18%,97% 25%,90% 40%,100% 50%,90% 61%,97% 75%,81% 82%,75% 97%,60% 90%,50% 100%,39% 90%,25% 97%,19% 82%,3% 75%,10% 60%,0% 50%,10% 39%,3% 25%,19% 18%,25% 3%,40% 10%);background:linear-gradient(145deg,#fff2c5,#d6a34d 70%,#9e6c2f);color:#392716;filter:drop-shadow(0 8px 17px #0008)}
+.campaign-discount strong{font-size:34px;line-height:1;font-weight:1000;letter-spacing:-1.5px}
+.campaign-discount b{font-size:10px;letter-spacing:2px}
+.campaign-discount span{font-size:10px;line-height:1}
+.campaign-exclusive{margin:12px 0 8px;padding:7px 12px;border:1px solid #e5c77f88;border-radius:30px;background:#d8a94b20;color:#ffe3a5;font-size:8px;font-weight:950;letter-spacing:1px}
+.campaign-price-old{color:#b9b0a0;font-size:11px}
+.campaign-price-old s{margin-left:5px;color:#d1c4ac;font-size:14px}
+.campaign-price{margin:1px 0;color:#ffe2a0;font-size:clamp(39px,6vw,57px);line-height:1.12;letter-spacing:-2px;text-shadow:0 4px 25px #d9a84c55}
+.campaign-saving{margin:5px 0 17px;color:#93e2be;font-size:9px;font-weight:950;letter-spacing:1.4px}
+.campaign-cta{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;padding:15px 13px;border:1px solid #ffedc1;border-radius:12px;background:linear-gradient(110deg,#f4dfa9,#c58b45);box-shadow:0 10px 27px #c58b4545;color:#2d2112;font-size:11px;font-weight:1000;letter-spacing:.6px}
+.campaign-cta span{font-size:19px}
+.campaign-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.campaign-payment-note{margin-top:10px;color:#c7bda9;font-size:9px}
+.campaign-bottom{padding-top:15px;border-top:1px solid #ffffff1c;color:#c9ad78;font-size:8px;letter-spacing:1px}
+.campaign-soon-copy{padding:32px 0 18px}
+.campaign-soon-copy h2{margin:0 0 8px;color:#fff3dc;font-size:clamp(25px,4vw,36px)}
+.campaign-soon-copy p{margin:0;color:#b8b7c0;font-size:13px}
+@media(max-width:620px){.launch-campaign{padding:19px 15px;border-radius:20px}.campaign-topline{align-items:flex-start;flex-direction:column}.campaign-main{grid-template-columns:1fr;gap:19px;padding:23px 0 19px}.campaign-product{align-items:center;text-align:center}.campaign-app-icon{width:100px;height:100px}.campaign-icon{width:76px;height:76px}.campaign-product p{max-width:290px}.campaign-offer{padding:19px 15px}.campaign-bottom{justify-content:center;flex-wrap:wrap;text-align:center;gap:7px 14px}.campaign-glints{right:-12%;top:15%}}
