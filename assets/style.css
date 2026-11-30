@@ -621,3 +621,6 @@ footer .brand-mark{width:42px;height:42px;flex-basis:42px}
   .topbar nav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;max-width:100%;-webkit-overflow-scrolling:touch;padding:9px 2px 7px}
   .topbar nav a{flex:0 0 auto}
 }
+
+/* EarnPlayApps Lifetime launch promotion */
+.launch-promo-badge{display:inline-flex;align-self:flex-start;margin-top:10px;padding:6px 9px;border:1px solid #d8b56b66;border-radius:7px;background:linear-gradient(110deg,#8b642b33,#d8b56b18);color:#f2cf8c;font-size:8px;font-weight:900;letter-spacing:.8px}.plan-original-price{margin-top:10px;color:#8f9fbe;font-size:13px;text-decoration:line-through;text-decoration-thickness:1.5px}.pricing-launch-offer .plan-price{margin-top:2px;color:#f5d28f}.pricing-launch-offer{border-color:#c89a4c88;background:linear-gradient(145deg,#9a713022,#ffffff05)}
