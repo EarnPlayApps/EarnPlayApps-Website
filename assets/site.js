@@ -76,27 +76,54 @@ function priceText(value) { return value ? escapeHTML(value) : "—"; }
 function renderPricing(app) {
   const plans = Array.isArray(app.plans) ? app.plans : [];
   const isLaunched = app.status === "Available";
+  const lifetime = plans.find((plan) => plan.name === "Pro Lifetime");
+  const launchOffer = Boolean(isLaunched && lifetime && lifetime.lifetime && lifetime.lifetimeOriginal && lifetime.discountPercent === 50);
+  const currentPrice = lifetime?.lifetime || "";
+  const originalPrice = lifetime?.lifetimeOriginal || "";
+  const saving = launchOffer
+    ? "RM" + (Number(originalPrice.replace(/[^0-9.]/g, "")) - Number(currentPrice.replace(/[^0-9.]/g, ""))).toFixed(2)
+    : "";
+  const campaign = launchOffer ? `
+    <section class="launch-campaign" aria-label="Exclusive launch promotion">
+      <div class="campaign-glints" aria-hidden="true">✦　✧　✦　✧　✦</div>
+      <div class="campaign-topline"><span>✦ OFFICIAL EARNPLAYAPPS LAUNCH ✦</span><b>LIMITED LAUNCH OFFER</b></div>
+      <div class="campaign-main">
+        <div class="campaign-product">
+          <div class="campaign-app-icon">${appIconMarkup(app.previewType, "campaign-icon")}</div>
+          <span class="campaign-product-label">INTRODUCING</span>
+          <h2>${escapeHTML(app.name)}</h2>
+          <p>One purchase. Lifetime access. No monthly renewal.</p>
+          <div class="campaign-stars" aria-label="Five star launch offer">★　★　★　★　★</div>
+        </div>
+        <div class="campaign-offer">
+          <div class="campaign-discount"><span>✦</span><strong>50%</strong><b>OFF</b><span>✦</span></div>
+          <span class="campaign-exclusive">✦ EXCLUSIVE LIFETIME OFFER ✦</span>
+          <div class="campaign-price-old">Regular price <s>${priceText(originalPrice)}</s></div>
+          <strong class="campaign-price">${priceText(currentPrice)}</strong>
+          <span class="campaign-saving">YOU SAVE ${saving}</span>
+          <a class="campaign-cta" href="checkout.html?app=${encodeURIComponent(app.id)}">GET LIFETIME ACCESS <span>→</span></a>
+          <small class="campaign-payment-note">One-time payment · Lifetime access</small>
+        </div>
+      </div>
+      <div class="campaign-bottom"><span>✦ SPECIAL LAUNCH PRICING</span><span>EXCLUSIVE TO EARNPLAYAPPS</span><span>✦ 50% SAVINGS ✦</span></div>
+    </section>` : `
+    <section class="launch-campaign launch-campaign-soon">
+      <div class="campaign-topline"><span>✦ EARNPLAYAPPS PRODUCT ✦</span><b>COMING SOON</b></div>
+      <div class="campaign-soon-copy"><h2>Own it. Keep it. Forever.</h2><p>Exclusive Lifetime launch pricing will be revealed when this app is officially available.</p></div>
+    </section>`;
+  const visiblePlans = launchOffer ? plans.filter((plan) => plan.name !== "Pro Lifetime") : plans;
   return `
     <section class="product-pricing">
-      <div class="pricing-heading"><div><div class="eyebrow">EXCLUSIVE LAUNCH PRIVILEGE</div><h2>Own it. Keep it. Forever.</h2><p>Celebrate the launch with a special one-time Lifetime price. No monthly renewal.</p></div><span class="pricing-status pricing-status-live">${isLaunched ? "✦ LAUNCH OFFER LIVE" : "COMING SOON"}</span></div>
+      ${campaign}
+      <div class="pricing-heading"><div><div class="eyebrow">FLEXIBLE ACCESS OPTIONS</div><h2>Choose what works for you.</h2><p>Explore the available plans and find the right level of access.</p></div><span class="pricing-status pricing-status-live">${isLaunched ? "✦ AVAILABLE NOW" : "COMING SOON"}</span></div>
       <div class="pricing-grid">
-        ${plans.map((plan) => {
-          const isLifetime = plan.name === "Pro Lifetime";
+        ${visiblePlans.map((plan) => {
           const price = plan.name === "Free" ? "RM0" : (plan.monthly || plan.yearly || plan.lifetime || "To be announced");
           const period = plan.name === "Free" ? "Forever free" : plan.monthly ? "per month" : plan.yearly ? "per year" : "one-time payment";
-          const launchOffer = Boolean(isLifetime && plan.lifetimeOriginal && plan.discountPercent === 50);
-          const saving = launchOffer ? "RM" + (Number(plan.lifetimeOriginal.replace(/[^0-9.]/g, "")) - Number(price.replace(/[^0-9.]/g, ""))).toFixed(2) : "";
-          const highlight = isLifetime ? " pricing-featured pricing-lifetime" : "";
-          const priceMarkup = launchOffer
-            ? `<div class="lifetime-starburst" aria-label="50 percent launch discount"><span>✦</span><b>50%</b><small>OFF</small><span>✦</span></div><span class="launch-promo-badge">✦ EXCLUSIVE LAUNCH OFFER ✦</span><div class="plan-price-stack"><span class="plan-original-price">${priceText(plan.lifetimeOriginal)}</span><strong class="plan-price">${priceText(price)}</strong><span class="plan-save-line">YOU SAVE ${saving}</span></div>`
-            : `<strong class="plan-price">${priceText(price)}</strong>`;
-          const action = isLifetime && isLaunched
-            ? `<a class="plan-order-link" href="checkout.html?app=${encodeURIComponent(app.id)}">Get Lifetime Access <span>→</span></a>`
-            : '<span class="plan-coming">Coming soon</span>';
-          return `<article class="pricing-card${highlight}${launchOffer ? " pricing-launch-offer" : ""}">${isLifetime ? '<div class="lifetime-ribbon">✦ BEST LAUNCH VALUE</div>' : ''}<span class="plan-name">${escapeHTML(plan.name)}</span>${priceMarkup}<small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${action}</article>`;
+          return `<article class="pricing-card"><span class="plan-name">${escapeHTML(plan.name)}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p><span class="plan-coming">${plan.name === "Free" ? "Start with the essentials" : "Plan details"}</span></article>`;
         }).join("")}
       </div>
-      <p class="pricing-disclaimer">All prices are in Malaysian Ringgit (MYR). The Lifetime launch price is 50% below the regular price and is a one-time payment. No recurring Lifetime subscription fee.</p>
+      <p class="pricing-disclaimer">All prices are in Malaysian Ringgit (MYR). Lifetime launch pricing is a one-time payment with no recurring Lifetime subscription fee.</p>
     </section>`;
 }
 
