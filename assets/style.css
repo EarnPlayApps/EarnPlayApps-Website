@@ -669,3 +669,9 @@ footer .brand-mark{width:42px;height:42px;flex-basis:42px}
 .pricing-disclaimer{margin:18px 0 0;color:#8f9db9;font-size:10px;line-height:1.6}
 @media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-lifetime{transform:none;grid-column:span 2}.pricing-heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.product-pricing{padding:19px 14px}.pricing-grid{gap:9px}.pricing-card{padding:16px 12px}.pricing-lifetime{grid-column:1/-1;padding:22px 16px 16px}.pricing-card .plan-price{font-size:27px}.pricing-lifetime .plan-price{font-size:40px}.lifetime-starburst{width:64px;height:64px;right:12px;top:51px}.pricing-heading h2{font-size:27px}.pricing-status-live{font-size:8px}}
+
+
+/* Launch promo markers on app catalogue cards */
+.card-launch-promo{display:inline-flex;align-items:center;width:max-content;max-width:100%;margin:9px 0 2px;padding:7px 11px;border:1px solid #e5c47788;border-radius:30px;background:linear-gradient(100deg,#d9a94d30,#fff0bd12);box-shadow:0 0 18px #d9a94d17;color:#ffe3a2;font-size:8px;font-weight:950;letter-spacing:.75px}
+.app-card .card-launch-promo{margin:7px 0 0}
+.store-card-content .card-launch-promo{margin:10px 0 2px}
