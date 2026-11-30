@@ -73,22 +73,27 @@ function priceText(value) { return value ? escapeHTML(value) : "—"; }
 
 function renderPricing(app) {
   const plans = Array.isArray(app.plans) ? app.plans : [];
+  const isLaunched = app.status === "Available";
   return `
     <section class="product-pricing">
-      <div class="pricing-heading"><div><div class="eyebrow">SIMPLE, TRANSPARENT PLANS</div><h2>Choose your access.</h2><p>Limited launch offer preview: Lifetime plans show 50% off the regular price. Sales open after payment setup is complete.</p></div><span class="pricing-status">NOT YET ON SALE</span></div>
+      <div class="pricing-heading"><div><div class="eyebrow">EXCLUSIVE LAUNCH PRIVILEGE</div><h2>Own it. Keep it. Forever.</h2><p>Celebrate the launch with a special one-time Lifetime price. No monthly renewal.</p></div><span class="pricing-status pricing-status-live">${isLaunched ? "✦ LAUNCH OFFER LIVE" : "COMING SOON"}</span></div>
       <div class="pricing-grid">
-        ${plans.map((plan, index) => {
+        ${plans.map((plan) => {
+          const isLifetime = plan.name === "Pro Lifetime";
           const price = plan.name === "Free" ? "RM0" : (plan.monthly || plan.yearly || plan.lifetime || "To be announced");
-          const period = plan.name === "Free" ? "Forever free" : plan.monthly ? "per month" : plan.yearly ? "per year" : "one-time";
-          const highlight = index === 2 ? " pricing-featured" : "";
-          const launchOffer = Boolean(plan.lifetimeOriginal && plan.discountPercent === 50);
+          const period = plan.name === "Free" ? "Forever free" : plan.monthly ? "per month" : plan.yearly ? "per year" : "one-time payment";
+          const launchOffer = Boolean(isLifetime && plan.lifetimeOriginal && plan.discountPercent === 50);
+          const highlight = isLifetime ? " pricing-featured pricing-lifetime" : "";
           const priceMarkup = launchOffer
-            ? `<span class="launch-promo-badge">${escapeHTML(plan.promoLabel || "LAUNCH PROMO")} · ${plan.discountPercent}% OFF</span><span class="plan-original-price">${priceText(plan.lifetimeOriginal)}</span><strong class="plan-price">${priceText(price)}</strong>`
+            ? `<div class="lifetime-starburst" aria-label="50 percent launch discount"><span>✦</span><b>50%</b><small>OFF</small><span>✦</span></div><span class="launch-promo-badge">✦ EXCLUSIVE LAUNCH OFFER ✦</span><div class="plan-price-stack"><span class="plan-original-price">${priceText(plan.lifetimeOriginal)}</span><strong class="plan-price">${priceText(price)}</strong><span class="plan-save-line">YOU SAVE ${priceText(plan.lifetimeOriginal.replace("RM","RM"))}</span></div>`
             : `<strong class="plan-price">${priceText(price)}</strong>`;
-          return `<article class="pricing-card${highlight}${launchOffer ? " pricing-launch-offer" : ""}"><span class="plan-name">${escapeHTML(plan.name)}</span>${priceMarkup}<small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${plan.name === "Pro Lifetime" && app.status === "Available" ? `<a class="plan-coming plan-order-link" href="checkout.html?app=${encodeURIComponent(app.id)}">Order Lifetime →</a>` : '<span class="plan-coming">Coming soon</span>'}</article>`;
+          const action = isLifetime && isLaunched
+            ? `<a class="plan-order-link" href="checkout.html?app=${encodeURIComponent(app.id)}">Get Lifetime Access <span>→</span></a>`
+            : '<span class="plan-coming">Coming soon</span>';
+          return `<article class="pricing-card${highlight}${launchOffer ? " pricing-launch-offer" : ""}">${isLifetime ? '<div class="lifetime-ribbon">✦ BEST LAUNCH VALUE</div>' : ''}<span class="plan-name">${escapeHTML(plan.name)}</span>${priceMarkup}<small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${action}</article>`;
         }).join("")}
       </div>
-      <p class="pricing-disclaimer">All prices are shown in Malaysian Ringgit (MYR). The Lifetime launch promotion is shown at 50% off the regular price. Orders open only when the product status is marked Available. Lifetime access will be governed by the final published product terms.</p>
+      <p class="pricing-disclaimer">All prices are in Malaysian Ringgit (MYR). The Lifetime launch price is 50% below the regular price and is a one-time payment. No recurring Lifetime subscription fee.</p>
     </section>`;
 }
 
