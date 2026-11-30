@@ -4,9 +4,9 @@
     "name": "All Convert",
     "category": "Productivity",
     "tagline": "One powerful workspace for your everyday file conversions.",
-    "description": "All Convert is being developed as a versatile mobile file-conversion workspace. The goal is to make common document, image and file tasks feel simple: choose a file, convert it, review the result and save or share it from one focused workflow. AVIF support is part of the planned format experience.",
+    "description": "All Convert is officially launched. Convert supported documents and images from one mobile workspace, preview results, then save, share or open supported output files. AVIF support is included in the app's supported format experience.",
     "status": "Available",
-    "version": "Coming soon",
+    "version": "1.0.0",
     "icon": "AC",
     "theme": "purple",
     "previewType": "convert",
@@ -16,7 +16,7 @@
       "Choose files from your device with a focused file-picker workflow",
       "Preview converted results before saving",
       "Save, share or open supported output files",
-      "AVIF image support is planned to remain available",
+      "AVIF image support",
       "A clean workflow designed for phone screens"
     ],
     "useCases": [
@@ -51,7 +51,7 @@
         "monthly": null,
         "yearly": null,
         "lifetime": "RM99.90",
-        "description": "One-time payment for lifetime Pro access, subject to the final published terms.",
+        "description": "One-time payment for lifetime Pro access.",
         "lifetimeOriginal": "RM199.80",
         "discountPercent": 50,
         "promoLabel": "LAUNCH PROMO"
