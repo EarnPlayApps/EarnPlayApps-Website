@@ -85,7 +85,7 @@ function renderPricing(app) {
           const priceMarkup = launchOffer
             ? `<span class="launch-promo-badge">${escapeHTML(plan.promoLabel || "LAUNCH PROMO")} · ${plan.discountPercent}% OFF</span><span class="plan-original-price">${priceText(plan.lifetimeOriginal)}</span><strong class="plan-price">${priceText(price)}</strong>`
             : `<strong class="plan-price">${priceText(price)}</strong>`;
-          return `<article class="pricing-card${highlight}${launchOffer ? " pricing-launch-offer" : ""}"><span class="plan-name">${escapeHTML(plan.name)}</span>${priceMarkup}<small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${plan.lifetime ? `<a class="plan-coming plan-order-link" href="checkout.html?app=${encodeURIComponent(app.id)}">Order Lifetime →</a>` : '<span class="plan-coming">Coming soon</span>'}</article>`;
+          return `<article class="pricing-card${highlight}${launchOffer ? " pricing-launch-offer" : ""}"><span class="plan-name">${escapeHTML(plan.name)}</span>${priceMarkup}<small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${plan.name === "Pro Lifetime" ? `<a class="plan-coming plan-order-link" href="checkout.html?app=${encodeURIComponent(app.id)}">Order Lifetime →</a>` : '<span class="plan-coming">Coming soon</span>'}</article>`;
         }).join("")}
       </div>
       <p class="pricing-disclaimer">All prices are shown in Malaysian Ringgit (MYR). The Lifetime launch promotion is a planned 50% discount and is not yet available for purchase. No payment is collected on this website yet. Lifetime access will be governed by the final published product terms.</p>
