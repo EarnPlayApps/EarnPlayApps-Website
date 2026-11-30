@@ -75,16 +75,20 @@ function renderPricing(app) {
   const plans = Array.isArray(app.plans) ? app.plans : [];
   return `
     <section class="product-pricing">
-      <div class="pricing-heading"><div><div class="eyebrow">SIMPLE, TRANSPARENT PLANS</div><h2>Choose your access.</h2><p>Proposed launch pricing. Final plan benefits and terms will be confirmed before sales open.</p></div><span class="pricing-status">NOT YET ON SALE</span></div>
+      <div class="pricing-heading"><div><div class="eyebrow">SIMPLE, TRANSPARENT PLANS</div><h2>Choose your access.</h2><p>Limited launch offer preview: Lifetime plans show 50% off the regular price. Sales open after payment setup is complete.</p></div><span class="pricing-status">NOT YET ON SALE</span></div>
       <div class="pricing-grid">
         ${plans.map((plan, index) => {
           const price = plan.name === "Free" ? "RM0" : (plan.monthly || plan.yearly || plan.lifetime || "To be announced");
           const period = plan.name === "Free" ? "Forever free" : plan.monthly ? "per month" : plan.yearly ? "per year" : "one-time";
           const highlight = index === 2 ? " pricing-featured" : "";
-          return `<article class="pricing-card${highlight}"><span class="plan-name">${escapeHTML(plan.name)}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p><span class="plan-coming">Coming soon</span></article>`;
+          const launchOffer = Boolean(plan.lifetimeOriginal && plan.discountPercent === 50);
+          const priceMarkup = launchOffer
+            ? `<span class="launch-promo-badge">${escapeHTML(plan.promoLabel || "LAUNCH PROMO")} · ${plan.discountPercent}% OFF</span><span class="plan-original-price">${priceText(plan.lifetimeOriginal)}</span><strong class="plan-price">${priceText(price)}</strong>`
+            : `<strong class="plan-price">${priceText(price)}</strong>`;
+          return `<article class="pricing-card${highlight}${launchOffer ? " pricing-launch-offer" : ""}"><span class="plan-name">${escapeHTML(plan.name)}</span>${priceMarkup}<small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p><span class="plan-coming">Coming soon</span></article>`;
         }).join("")}
       </div>
-      <p class="pricing-disclaimer">Prices shown are proposals in Malaysian Ringgit (MYR), not active offers. No payment is collected on this website yet. Lifetime access will be governed by the final published product terms.</p>
+      <p class="pricing-disclaimer">All prices are shown in Malaysian Ringgit (MYR). The Lifetime launch promotion is a planned 50% discount and is not yet available for purchase. No payment is collected on this website yet. Lifetime access will be governed by the final published product terms.</p>
     </section>`;
 }
 
