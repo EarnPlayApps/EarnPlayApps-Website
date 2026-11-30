@@ -54,6 +54,7 @@ function previewMarkup(type, compact = false) {
 
 function renderAppCard(app) {
   const id = encodeURIComponent(app.id);
+  const launchPromo = app.id === "all-convert" && app.status === "Available" ? '<span class="card-launch-promo">✦ 50% OFF · LAUNCH SPECIAL ✦</span>' : "";
   return `
     <article class="app-card">
       <a class="app-card-visual app-card-icon-visual" href="app.html?id=${id}" aria-label="Explore ${escapeHTML(app.name)}">
@@ -62,6 +63,7 @@ function renderAppCard(app) {
       <div class="app-card-content">
         <div class="studio-signature"><img src="assets/epa-mark.svg" alt="" aria-hidden="true"><span>AN EARNPLAYAPPS PRODUCT</span></div>
         <div class="app-card-kicker"><span>${escapeHTML(app.category)}</span><span class="status">${escapeHTML(app.status)}</span></div>
+        ${launchPromo}
         <h3>${escapeHTML(app.name)}</h3>
         <p>${escapeHTML(app.tagline)}</p>
         <a class="app-card-link" href="app.html?id=${id}">Explore app details <span>→</span></a>
@@ -154,13 +156,14 @@ loadApps();
 
 function renderStoreCard(app) {
   const id = encodeURIComponent(app.id);
+  const launchPromo = app.id === "all-convert" && app.status === "Available" ? '<span class="card-launch-promo">✦ 50% OFF · LAUNCH SPECIAL ✦</span>' : "";
   const starting = app.plans?.find((plan) => plan.name === "Pro Monthly")?.monthly || "Coming soon";
   return `
     <article class="store-product-card">
       <a class="store-card-visual store-card-icon-visual" href="app.html?id=${id}" aria-label="Explore ${escapeHTML(app.name)}">${appIconMarkup(app.previewType)}<span class="visual-open">EXPLORE PRODUCT ↗</span></a>
       <div class="store-card-content">
         <div class="studio-signature"><img src="assets/epa-mark.svg" alt="" aria-hidden="true"><span>AN EARNPLAYAPPS PRODUCT</span></div>
-        <div class="store-card-kicker"><span>${escapeHTML(app.category)}</span><span class="status">${escapeHTML(app.status)}</span></div>
+        <div class="store-card-kicker"><span>${escapeHTML(app.category)}</span><span class="status">${escapeHTML(app.status)}</span></div>${launchPromo}
         <h3>${escapeHTML(app.name)}</h3><p>${escapeHTML(app.tagline)}</p>
         <div class="store-card-bottom"><span><small>PRO MONTHLY PROPOSAL</small><b>${priceText(starting)}<i>/mo</i></b></span><a class="card-link" href="app.html?id=${id}">Discover product →</a></div>
       </div>
