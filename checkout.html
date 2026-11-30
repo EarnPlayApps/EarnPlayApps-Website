@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17191d"><meta name="description" content="Pesanan rasmi EarnPlayApps.">
+<title>Checkout | EarnPlayApps</title>
+<link rel="icon" type="image/svg+xml" href="assets/epa-mark.svg"><link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html"><img class="brand-mark" src="assets/epa-mark.svg" alt=""><span class="brand-name">EarnPlayApps<small>Independent software studio</small></span></a>
+<a class="top-cta" href="store.html">← Kembali ke Store</a>
+</header>
+<main class="checkout-wrap">
+<section class="checkout-heading"><div class="eyebrow">OFFICIAL SECURE ORDER</div><h1>Lengkapkan <span>pesanan anda.</span></h1><p>Pilih aplikasi, isi maklumat, buat bayaran DuitNow dan lampirkan resit sebelum hantar.</p></section>
+<form id="order-form" class="checkout-card" action="https://formsubmit.co/earnplayapps@gmail.com" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="Pesanan baharu EarnPlayApps">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="true">
+<input type="hidden" name="_next" value="https://earnplayapps-website.earnplayapps.workers.dev/order-received.html">
+<input type="hidden" name="Order ID" id="order-id">
+<input type="text" name="_honey" class="checkout-honey" tabindex="-1" autocomplete="off">
+<div class="checkout-section-title"><span>01</span><div><h2>Maklumat pelanggan</h2><p>Isi maklumat untuk penghantaran aplikasi.</p></div></div>
+<div class="checkout-fields">
+<label>Aplikasi
+<select id="product-select" name="Aplikasi" required>
+<option value="">Pilih aplikasi</option>
+<option value="All Convert" data-price="99.90">All Convert — RM99.90</option>
+<option value="QR Scanner" data-price="49.90">QR Scanner — RM49.90</option>
+<option value="E-Calculator" data-price="39.90">E-Calculator — RM39.90</option>
+</select></label>
+<label>Nama penuh<input name="Nama pelanggan" type="text" autocomplete="name" maxlength="100" required placeholder="Nama seperti dalam rekod"></label>
+<label>Nombor telefon<input name="Nombor telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" required placeholder="Contoh: 01XXXXXXXX"></label>
+<label>E-mel untuk penghantaran<input name="E-mel pelanggan" type="email" autocomplete="email" maxlength="150" required placeholder="nama@email.com"></label>
+</div>
+<div class="checkout-total"><span>Jumlah perlu dibayar</span><strong id="order-total">Pilih aplikasi</strong><input type="hidden" id="price-field" name="Jumlah bayaran"></div>
+<div class="checkout-divider"></div>
+<div class="checkout-section-title"><span>02</span><div><h2>Bayaran DuitNow</h2><p>Bayar jumlah tepat seperti yang dipaparkan di atas.</p></div></div>
+<div class="checkout-qr-panel">
+<div class="checkout-qr-frame">
+<img id="duitnow-qr" src="assets/duitnow-qr.png" alt="QR DuitNow EarnPlayApps" hidden>
+<div id="qr-missing" class="qr-missing"><strong>QR DuitNow belum dimuatkan</strong><span>Checkout belum boleh dibuka kepada pelanggan sehingga QR TNG Personal asal dimasukkan.</span></div>
+</div>
+<div class="checkout-qr-copy"><strong>Imbas untuk membuat bayaran</strong><p>Gunakan aplikasi bank atau Touch ’n Go eWallet. Pastikan jumlah bayaran sama tepat dengan harga aplikasi.</p><span class="checkout-payment-tag">DUITNOW QR · TNG PERSONAL</span></div>
+</div>
+<div class="checkout-fields checkout-fields-single">
+<label>Rujukan transaksi (jika dipaparkan)<input name="Rujukan transaksi" type="text" maxlength="80" placeholder="Nombor rujukan transaksi"></label>
+<label class="receipt-field">Lampirkan resit pembayaran <span class="required-mark">WAJIB</span><input id="receipt-file" name="attachment" type="file" accept="image/jpeg,image/png,image/webp" required><small>Format JPG, PNG atau WEBP. Saiz maksimum 10 MB.</small></label>
+</div>
+<label class="checkout-consent"><input type="checkbox" required> Saya mengesahkan maklumat pesanan adalah betul dan memahami pesanan akan diproses selepas bayaran disemak.</label>
+<button id="submit-order" class="button primary checkout-submit" type="submit" disabled>Hantar pesanan <span>→</span></button>
+<p id="checkout-status" class="checkout-status" role="status">Checkout belum aktif kerana QR DuitNow asal belum dimasukkan.</p>
+<p class="checkout-footnote">Selepas pesanan dihantar, maklumat dan resit akan dihantar ke earnplayapps@gmail.com. Bayaran disemak secara manual. Aplikasi dihantar ke e-mel pelanggan selepas bayaran disahkan, dalam tempoh sehingga 24 jam.</p>
+</form>
+</main>
+<footer><a class="brand" href="index.html"><img class="brand-mark" src="assets/epa-mark.svg" alt=""><span class="brand-name">EarnPlayApps<small>Independent software studio</small></span></a><div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div><small>© <span id="year"></span> EarnPlayApps</small></footer>
+<script src="assets/checkout.js"></script><script src="assets/site.js"></script>
+</body></html>
