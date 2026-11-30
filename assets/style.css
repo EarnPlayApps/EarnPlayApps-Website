@@ -710,3 +710,83 @@ footer .brand-mark{width:42px;height:42px;flex-basis:42px}
 .campaign-soon-copy h2{margin:0 0 8px;color:#fff3dc;font-size:clamp(25px,4vw,36px)}
 .campaign-soon-copy p{margin:0;color:#b8b7c0;font-size:13px}
 @media(max-width:620px){.launch-campaign{padding:19px 15px;border-radius:20px}.campaign-topline{align-items:flex-start;flex-direction:column}.campaign-main{grid-template-columns:1fr;gap:19px;padding:23px 0 19px}.campaign-product{align-items:center;text-align:center}.campaign-app-icon{width:100px;height:100px}.campaign-icon{width:76px;height:76px}.campaign-product p{max-width:290px}.campaign-offer{padding:19px 15px}.campaign-bottom{justify-content:center;flex-wrap:wrap;text-align:center;gap:7px 14px}.campaign-glints{right:-12%;top:15%}}
+
+
+
+/* EARNPLAYAPPS — unified champagne-gold campaign identity across every page */
+:root{
+ --bg:#17191d;--panel:#22252a;--panel2:#292c31;--text:#f3efe7;--muted:#c0b9ad;
+ --purple:#c58b45;--cyan:#e4c58f;--orange:#c58b45;--line:rgba(220,190,139,.19);
+}
+html{background:#17191d}
+body{background:radial-gradient(ellipse at 78% 0%,#60472838 0,transparent 35%),radial-gradient(ellipse at 0% 48%,#263b382b 0,transparent 42%),#17191d;color:#f3efe7}
+a{transition:color .18s ease,border-color .18s ease,background .18s ease}
+nav{color:#d4cabb}
+nav a:hover,.footer-links a:hover{color:#e8c98e}
+.topbar{border-bottom-color:#c58b4533;background:linear-gradient(90deg,#17191deF,#202124eF,#17191deF);backdrop-filter:blur(16px)}
+.brand-name{color:#f3efe7}
+.brand small{color:#b5a996}
+.brand-mark{filter:drop-shadow(0 5px 13px #c58b4540)}
+.top-cta,.secondary{border-color:#c58b4555;background:linear-gradient(120deg,#c58b4515,#ffffff05);color:#f0dfc1}
+.top-cta span,.card-link,.arrow{color:#e4c58f}
+.eyebrow{color:#d7ad69}
+.eyebrow i,.live-dot{background:#c58b45;box-shadow:0 0 12px #c58b4599}
+h1,h2,h3{color:#f3efe7}
+.hero h1 span,.store-hero h1 span,.checkout-heading h1 span{background:linear-gradient(100deg,#f4dfb4 0%,#c58b45 48%,#f8e8c7 100%);background-clip:text;color:transparent}
+.hero-copy>p,.section-heading p,.banner p,.plain-page p,.store-hero p{color:#c3bbaf}
+.primary,.button.primary{border:1px solid #f0d9a8;background:linear-gradient(110deg,#e4c58f,#c58b45 65%,#a87336);box-shadow:0 10px 30px #c58b4533;color:#211b13}
+.primary span{color:#2d2113}
+.primary:hover,.campaign-cta:hover{filter:brightness(1.08);box-shadow:0 13px 34px #c58b4555}
+.glass-panel,.app-card,.store-product-card,.detail-card,.support-action-card,.feature,.usecase-grid article,.compare-card,.showcase-card,.notice,.plain-page .notice,.checkout-card,.success-note{
+ border-color:#c58b4538;background:linear-gradient(145deg,#292b2e,#1d2024 72%,#222522);box-shadow:0 18px 48px #0005,inset 0 1px #ffffff0d
+}
+.glass-panel{backdrop-filter:blur(22px)}
+.panel-top,.panel-title strong{color:#e6c68e}
+.panel-line,.meta{border-color:#c58b4530}
+.mini-apps{border-bottom-color:#c58b4528}
+.mini-apps small,.meta,.trust-row{color:#b9b0a2}
+.mini-apps b,.trust-row b{color:#f0e6d5}
+.section{scroll-margin-top:24px}
+.section h2,.banner h2{color:#f3efe7}
+.count,.status{border-color:#c58b4566;background:#c58b451b;color:#e8cb99}
+.app-card,.store-product-card{border-radius:22px}
+.app-card:hover,.store-product-card:hover,.support-action-card:hover{border-color:#d8ad68;box-shadow:0 22px 55px #0007,0 0 0 1px #c58b4520;transform:translateY(-4px)}
+.app-card h3,.store-product-card h3{color:#f7efdf}
+.app-card p,.store-product-card p{color:#c1b8aa}
+.app-card-link,.store-card-bottom .card-link{color:#e7c58a}
+.banner{border-color:#c58b4570;background:radial-gradient(ellipse at 90% 0%,#c58b452e,transparent 50%),linear-gradient(110deg,#29302b,#242329 60%,#33271c);box-shadow:0 20px 55px #0005}
+footer{border-top-color:#c58b4533;color:#b9b0a2}
+.footer-links a{color:#d2c7b7}
+.product-hero,.product-description,.product-features,.product-usecases,.product-release,.product-support{color:#f3efe7}
+.product-tagline,.product-audience,.product-description p,.feature,.usecase-grid article p{color:#c8c0b4}
+.product-release{border-color:#c58b4544;background:linear-gradient(120deg,#292b2c,#202326)}
+.product-release small,.product-support p{color:#bdb4a7}
+.product-back,.product-support a{color:#e2bf83}
+.pricing-card{border-color:#c58b4535;background:linear-gradient(150deg,#ffffff0d,#ffffff03)}
+.pricing-card .plan-name{color:#e3d2b6}
+.pricing-card .plan-price{color:#f5e9d5}
+.pricing-card .plan-period,.pricing-card>p{color:#c1b7a8}
+.pricing-status-live{border-color:#c58b4580;background:#c58b4520;color:#f0d5a0}
+.plain-page h1,.plain-page h2{color:#f4ecdf}
+.plain-page h2{border-bottom-color:#c58b4530}
+.plain-page .notice,.notice{color:#ead9bd}
+.support-action-card b,.support-action-card span{color:#e7c58e}
+.checkout-card{background:linear-gradient(145deg,#292c30,#1c2023)}
+.checkout-section-title>span{background:#c58b4528;color:#f0d5a0}
+.checkout-fields label{color:#e8ddca}
+.checkout-fields input,.checkout-fields select{border-color:#c58b4540;background:#171a1d;color:#f3efe7}
+.checkout-fields input:focus,.checkout-fields select:focus{outline:1px solid #c58b45}
+.checkout-total{border-color:#c58b4566;background:#c58b4514;color:#dfcfb5}
+.checkout-total strong{color:#f2d7a7}
+.checkout-qr-panel{border-color:#c58b453d;background:#ffffff08}
+.checkout-payment-tag{background:#c58b4524;color:#f0d5a0}
+.checkout-submit{background:linear-gradient(110deg,#e4c58f,#c58b45);color:#211b13}
+.checkout-status{color:#f0d5a0}
+.success-mark{background:#c58b4520;border-color:#c58b4570;color:#e9c98e}
+.success-contact a{color:#e6c58c}
+input,textarea,select{accent-color:#c58b45}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #e4c58f;outline-offset:3px}
+@media(max-width:760px){
+ .topbar{background:#17191df2}
+ .topbar nav{border-color:#c58b4530}
+}
