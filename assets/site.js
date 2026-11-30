@@ -82,7 +82,8 @@ function renderPricing(app) {
           const isLifetime = plan.name === "Pro Lifetime";
           const price = plan.name === "Free" ? "RM0" : (plan.monthly || plan.yearly || plan.lifetime || "To be announced");
           const period = plan.name === "Free" ? "Forever free" : plan.monthly ? "per month" : plan.yearly ? "per year" : "one-time payment";
-          const launchOffer = Boolean(isLifetime && plan.lifetimeOriginal && plan.discountPercent === 50);\n          const saving = launchOffer ? "RM" + (Number(plan.lifetimeOriginal.replace(/[^0-9.]/g, "")) - Number(price.replace(/[^0-9.]/g, ""))).toFixed(2) : "";
+          const launchOffer = Boolean(isLifetime && plan.lifetimeOriginal && plan.discountPercent === 50);
+          const saving = launchOffer ? "RM" + (Number(plan.lifetimeOriginal.replace(/[^0-9.]/g, "")) - Number(price.replace(/[^0-9.]/g, ""))).toFixed(2) : "";
           const highlight = isLifetime ? " pricing-featured pricing-lifetime" : "";
           const priceMarkup = launchOffer
             ? `<div class="lifetime-starburst" aria-label="50 percent launch discount"><span>✦</span><b>50%</b><small>OFF</small><span>✦</span></div><span class="launch-promo-badge">✦ EXCLUSIVE LAUNCH OFFER ✦</span><div class="plan-price-stack"><span class="plan-original-price">${priceText(plan.lifetimeOriginal)}</span><strong class="plan-price">${priceText(price)}</strong><span class="plan-save-line">YOU SAVE ${saving}</span></div>`
