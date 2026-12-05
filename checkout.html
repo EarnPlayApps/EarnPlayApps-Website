@@ -39,7 +39,17 @@
 <div class="checkout-total"><span>Jumlah perlu dibayar</span><strong id="order-total">Pilih aplikasi</strong><input type="hidden" id="price-field" name="Jumlah bayaran"></div>
 <div class="checkout-divider"></div>
 <div class="checkout-section-title"><span>02</span><div><h2>Bayaran DuitNow</h2><p>Bayar jumlah tepat seperti yang dipaparkan di atas.</p></div></div>
-<div class="notice" style="margin:0 0 18px">Auto-release pautan muat turun PRO hanya layak dipertimbangkan untuk pembayaran yang dibuat pada hari yang sama dengan tarikh pesanan. Tarikh yang sama bukan pengesahan bayaran automatik: bayaran tetap perlu disahkan oleh EarnPlayApps. Jika resit bertarikh hari lain atau tarikh tidak jelas, pesanan akan melalui semakan manual dan pautan muat turun tidak akan dibuka secara automatik. Sila pastikan bayaran dibuat pada hari anda menghantar pesanan.</div>
+<div class="payment-notice-trigger"><button type="button" id="open-payment-notice" class="payment-notice-button">Baca makluman sebelum pembayaran</button></div>
+<dialog id="payment-notice-dialog" class="payment-notice-dialog" aria-labelledby="payment-notice-title">
+<div class="payment-notice-content">
+<h2 id="payment-notice-title">Makluman sebelum pembayaran</h2>
+<p>Auto-release pautan muat turun PRO hanya layak dipertimbangkan untuk pembayaran yang dibuat pada hari yang sama dengan tarikh pesanan.</p>
+<p>Tarikh yang sama bukan pengesahan bayaran automatik. Bayaran tetap perlu disahkan oleh EarnPlayApps.</p>
+<p>Jika resit bertarikh hari lain atau tarikh tidak jelas, pesanan akan melalui semakan manual dan pautan muat turun tidak akan dibuka secara automatik.</p>
+<p>Sila pastikan bayaran dibuat pada hari anda menghantar pesanan.</p>
+<button type="button" id="close-payment-notice" class="button primary payment-notice-close">Saya faham</button>
+</div>
+</dialog>
 <div class="checkout-qr-panel">
 <div class="checkout-qr-frame">
 <img id="duitnow-qr" src="assets/duitnow-qr.svg" alt="QR DuitNow EarnPlayApps" hidden>
