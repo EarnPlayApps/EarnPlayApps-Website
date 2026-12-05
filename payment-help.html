@@ -3,21 +3,25 @@
 <body><header class="topbar"><a class="brand" href="index.html"><img class="brand-mark" src="assets/epa-mark.svg" alt=""><span class="brand-name">EarnPlayApps<small>Independent software studio</small></span></a><a class="top-cta" href="checkout.html">← Kembali ke Pembayaran</a></header>
 <main class="checkout-wrap">
 <section class="checkout-heading"><div class="eyebrow">PAYMENT ASSISTANCE</div><h1>Bantuan <span>Pembayaran.</span></h1><p>Hantar maklumat transaksi kepada pasukan EarnPlayApps untuk semakan. Kami akan menyemak rekod bayaran sebelum memproses penghantaran aplikasi PRO.</p></section>
-<form class="checkout-card" action="https://formsubmit.co/earnplayapps@gmail.com" method="POST">
+<form class="checkout-card" action="https://formsubmit.co/earnplayapps@gmail.com" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="_subject" value="Bantuan Pembayaran EarnPlayApps"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true"><input type="text" name="_honey" class="checkout-honey" tabindex="-1" autocomplete="off">
 <div class="checkout-section-title"><span>01</span><div><h2>Maklumat pelanggan</h2><p>Semua ruangan bertanda * perlu diisi.</p></div></div>
 <div class="checkout-fields">
 <label>Nama penuh *<input name="Nama" type="text" maxlength="100" autocomplete="name" required></label>
 <label>Nombor telefon *<input name="Nombor telefon" type="tel" maxlength="25" autocomplete="tel" required></label>
 <label>E-mel *<input name="E-mel" type="email" maxlength="150" autocomplete="email" required></label>
-<label>Aplikasi yang dibeli *<input name="Aplikasi dibeli" type="text" maxlength="100" required placeholder="Nama aplikasi"></label>
+<label>Aplikasi yang dibeli *<select name="Aplikasi dibeli" required><option value="">Pilih aplikasi</option><option>QR Scanner</option><option>Smart Calculator</option><option>All Convert</option><option>Produk lain</option></select></label>
+<label>Jenis masalah *<select name="Jenis masalah" required><option value="">Pilih jenis masalah</option><option>Pembayaran tidak berjaya</option><option>Duit telah ditolak tetapi belum disahkan</option><option>Masalah menghantar resit</option><option>Belum menerima aplikasi PRO</option><option>Lain-lain</option></select></label>
 <label>Jumlah dibayar (RM) *<input name="Jumlah dibayar (RM)" type="number" min="0.01" step="0.01" required></label>
 <label>Tarikh pembayaran *<input name="Tarikh pembayaran" type="date" required></label>
 <label>Anggaran masa pembayaran *<input name="Anggaran masa pembayaran" type="time" required></label>
 <label>Bank / penyedia pembayaran *<input name="Bank atau penyedia pembayaran" type="text" maxlength="80" required placeholder="Contoh: Maybank, CIMB, TNG eWallet"></label>
 <label>Nombor rujukan transaksi (jika ada)<input name="Rujukan transaksi" type="text" maxlength="100"></label>
 </div>
-<div class="checkout-fields checkout-fields-single"><label>Mesej kepada EarnPlayApps *<textarea name="Mesej" rows="4" maxlength="1500" required placeholder="Terangkan bantuan yang diperlukan."></textarea></label></div>
+<div class="checkout-fields checkout-fields-single">
+<label>Mesej kepada EarnPlayApps *<textarea name="Mesej" rows="4" maxlength="1500" required placeholder="Terangkan masalah dan bantuan yang diperlukan."></textarea></label>
+<label class="receipt-field">Lampiran resit pembayaran (jika ada)<input name="Lampiran resit" type="file" accept="image/*,.pdf"><small>Format gambar atau PDF. Lampirkan resit jika berkaitan dengan pembayaran.</small></label>
+</div>
 <p class="checkout-footnote">Penghantaran borang ini tidak mengesahkan pembayaran atau membuka pautan muat turun secara automatik. Aplikasi PRO hanya dihantar selepas bayaran disahkan dalam akaun penerima.</p>
 <button class="button primary checkout-submit" type="submit">Hantar permohonan <span>→</span></button>
 </form></main>
