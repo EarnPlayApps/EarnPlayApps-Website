@@ -136,7 +136,14 @@
         "monthly": "RM0",
         "yearly": "RM0",
         "lifetime": "RM0",
-        "description": "Use Smart Calculator free. The app may display advertisements."
+        "description": "Gunakan semua fungsi kalkulator percuma. Iklan mungkin dipaparkan."
+      },
+      {
+        "name": "Pro Lifetime",
+        "monthly": null,
+        "yearly": null,
+        "lifetime": "RM4.90",
+        "description": "Bayaran sekali sahaja untuk membuang iklan selama-lamanya. Tiada langganan mingguan, bulanan atau tahunan."
       }
     ],
     "download": "https://github.com/EarnPlayApps/Easy-Calculator/releases/download/v1.0/Smart-Calculator-v1.0.apk"
