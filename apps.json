@@ -64,24 +64,27 @@
     "name": "QR Scanner",
     "category": "Utilities",
     "tagline": "A fast, focused way to scan QR codes and barcodes.",
-    "description": "QR Scanner is being developed to make everyday scanning straightforward. Open the scanner, point your camera at a code and review the result in a clean interface. The planned experience also includes gallery-based scanning when camera access is unavailable, plus useful scan history and controls.",
-    "status": "In development",
-    "version": "Coming soon",
+    "description": "QR Scanner is an Android app for fast everyday QR and barcode scanning. Scan with the rear camera, generate QR codes, read saved images from your gallery, and manage recent results in a clean mobile interface.",
+    "status": "Beta testing",
+    "version": "1.0.1",
     "icon": "QR",
     "theme": "orange",
     "previewType": "qr",
     "audience": "For shoppers, travellers, small businesses and everyday users who need to read QR codes and barcodes.",
     "features": [
-      "Scan QR codes and supported barcode formats",
-      "A focused scan frame without an oversized camera preview",
-      "Gallery scanning fallback for supported images",
-      "Review scan results before opening links",
-      "Scan history for convenient access to previous results",
-      "Sound, vibration and automatic-link settings planned"
+      "Scan QR codes and common barcode formats with the rear camera",
+      "Focused scan frame with camera preview and tap-to-focus support",
+      "Generate QR codes for common content types",
+      "Scan QR codes and barcodes from images in your gallery",
+      "Review, copy, share and open scan results",
+      "Keep up to 50 recent unique scan results in local history",
+      "Flashlight, scan sound, vibration and optional automatic link opening",
+      "Optional one-time Lifetime Pro purchase to remove advertisements"
     ],
     "useCases": [
       "Open website and product QR codes",
-      "Read barcodes while shopping or managing stock",
+      "Read product barcodes while shopping or managing stock",
+      "Create QR codes for links and everyday information",
       "Scan a saved code image from your gallery"
     ],
     "plans": [
@@ -90,34 +93,17 @@
         "monthly": "RM0",
         "yearly": "RM0",
         "lifetime": "RM0",
-        "description": "Essential scanning with usage limits."
-      },
-      {
-        "name": "Pro Monthly",
-        "monthly": "RM4.90",
-        "yearly": null,
-        "lifetime": null,
-        "description": "Pro access billed monthly."
-      },
-      {
-        "name": "Pro Yearly",
-        "monthly": null,
-        "yearly": "RM29.90",
-        "lifetime": null,
-        "description": "A lower-cost option for regular users."
+        "description": "Use the scanner, QR generator, gallery scan and history for free. Advertisements may be displayed."
       },
       {
         "name": "Pro Lifetime",
         "monthly": null,
         "yearly": null,
-        "lifetime": "RM49.90",
-        "description": "One-time payment for lifetime Pro access, subject to the final published terms.",
-        "lifetimeOriginal": "RM99.80",
-        "discountPercent": 50,
-        "promoLabel": "LAUNCH PROMO"
+        "lifetime": "Price shown in Google Play",
+        "description": "One-time in-app purchase to remove advertisements. No weekly, monthly or yearly subscription."
       }
     ],
-    "download": null
+    "download": "https://github.com/EarnPlayApps/QR-Scanner/releases/download/latest/app-debug.apk"
   },
   {
     "id": "e-calculator",
