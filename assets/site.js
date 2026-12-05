@@ -141,7 +141,7 @@ function renderAppDetail(detail, app) {
   const features = Array.isArray(app.features) ? app.features : [];
   const useCases = Array.isArray(app.useCases) ? app.useCases : [];
   const downloadURL = safeDownloadURL(app.download);
-  const isAvailable = Boolean(downloadURL && app.status === "Available");
+  const isAvailable = Boolean(downloadURL && ["Available", "Beta testing"].includes(app.status));
   detail.innerHTML = `
     <div class="product-detail">
       <a class="product-back product-back-top" href="store.html">← ALL PRODUCTS</a>
@@ -160,7 +160,7 @@ function renderAppDetail(detail, app) {
       <section class="product-features"><div class="eyebrow">WHAT YOU CAN DO</div><h2>Features built around real use.</h2><div class="feature-list">${features.map((feature) => `<div class="feature"><span aria-hidden="true">✓</span><span>${escapeHTML(feature)}</span></div>`).join("")}</div></section>
       <section class="product-usecases"><div class="eyebrow">MADE FOR REAL LIFE</div><h2>Useful in more ways.</h2><div class="usecase-grid">${useCases.map((item, i) => `<article><span>0${i+1}</span><p>${escapeHTML(item)}</p></article>`).join("")}</div></section>
       ${renderPricing(app)}
-      <aside class="product-release"><div><span class="purchase-label">OFFICIAL RELEASE</span><strong>${isAvailable ? "Ready to download" : "Preparing for release"}</strong><small>${isAvailable ? "Official Android APK · Version " + escapeHTML(app.version) : "We will publish the verified release here when testing is complete."}</small></div>${isAvailable ? `<a class="button primary" href="${downloadURL}" rel="noopener">Download APK →</a>` : '<span class="purchase-disabled">Downloads and checkout are not open yet.</span>'}</aside>
+      <aside class="product-release"><div><span class="purchase-label">OFFICIAL RELEASE</span><strong>${isAvailable ? (app.status === "Beta testing" ? "Beta APK ready to download" : "Ready to download") : "Preparing for release"}</strong><small>${isAvailable ? (app.status === "Beta testing" ? "Public beta APK · Version " : "Official Android APK · Version ") + escapeHTML(app.version) : "We will publish the verified release here when testing is complete."}</small></div>${isAvailable ? `<a class="button primary" href="${downloadURL}" rel="noopener">${app.status === "Beta testing" ? "Download Beta APK →" : "Download APK →"}</a>` : '<span class="purchase-disabled">Downloads and checkout are not open yet.</span>'}</aside>
       <div class="product-support"><p>Questions about ${escapeHTML(app.name)}?</p><a href="support.html">Contact EarnPlayApps support →</a></div>
       <a class="product-back" href="store.html">← Explore the complete product collection</a>
     </div>`;
@@ -190,7 +190,7 @@ function renderStoreCard(app) {
   const id = encodeURIComponent(app.id);
   const launchPromo = app.id === "all-convert" && app.status === "Available" ? '<span class="card-launch-promo">✦ 50% OFF · LAUNCH SPECIAL ✦</span>' : "";
   const monthlyPlan = app.plans?.find((plan) => plan.name === "Pro Monthly");
-  const starting = monthlyPlan?.monthly || (app.status === "Available" ? "Free" : "Coming soon");
+  const starting = monthlyPlan?.monthly || (app.status === "Beta testing" && app.download ? "Beta download" : (app.status === "Available" ? "Free" : "Coming soon"));
   return `
     <article class="store-product-card">
       <a class="store-card-visual store-card-icon-visual" href="app.html?id=${id}" aria-label="Explore ${escapeHTML(app.name)}">${appIconMarkup(app.previewType)}<span class="visual-open">EXPLORE PRODUCT ↗</span></a>
@@ -198,7 +198,7 @@ function renderStoreCard(app) {
         <div class="studio-signature"><img src="assets/epa-mark.svg" alt="" aria-hidden="true"><span>AN EARNPLAYAPPS PRODUCT</span></div>
         <div class="store-card-kicker"><span>${escapeHTML(app.category)}</span><span class="status">${escapeHTML(app.status)}</span></div>${launchPromo}
         <h3>${escapeHTML(app.name)}</h3><p>${escapeHTML(app.tagline)}</p>
-        <div class="store-card-bottom"><span><small>${monthlyPlan ? "PRO MONTHLY PROPOSAL" : (app.status === "Available" ? "DOWNLOAD" : "ACCESS")}</small><b>${priceText(starting)}${monthlyPlan ? "<i>/mo</i>" : ""}</b></span><a class="card-link" href="app.html?id=${id}">Discover product →</a></div>
+        <div class="store-card-bottom"><span><small>${monthlyPlan ? "PRO MONTHLY PROPOSAL" : (app.status === "Beta testing" && app.download ? "BETA APK" : (app.status === "Available" ? "DOWNLOAD" : "ACCESS"))}</small><b>${priceText(starting)}${monthlyPlan ? "<i>/mo</i>" : ""}</b></span><a class="card-link" href="app.html?id=${id}">Discover product →</a></div>
       </div>
     </article>`;
 }
