@@ -790,3 +790,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  .topbar{background:#17191df2}
  .topbar nav{border-color:#c58b4530}
 }
+
+
+/* Store access labels: Free and Pro */
+.store-access-badges{display:flex;align-items:center;gap:8px;margin:15px 0 4px}
+.access-badge{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:6px 11px;border-radius:7px;font-size:9px;font-weight:950;letter-spacing:1.1px}
+.access-free{border:1px solid #8ec8a866;background:#8ec8a81a;color:#a9dfb9}
+.access-pro{border:1px solid #d9b56b88;background:linear-gradient(120deg,#d9b56b25,#c58b4520);color:#f1d59c}
