@@ -43,10 +43,10 @@
 <dialog id="payment-notice-dialog" class="payment-notice-dialog" aria-labelledby="payment-notice-title">
 <div class="payment-notice-content">
 <h2 id="payment-notice-title">Makluman sebelum pembayaran</h2>
-<p>Auto-release pautan muat turun PRO hanya layak dipertimbangkan untuk pembayaran yang dibuat pada hari yang sama dengan tarikh pesanan.</p>
-<p>Tarikh yang sama bukan pengesahan bayaran automatik. Bayaran tetap perlu disahkan oleh EarnPlayApps.</p>
-<p>Jika resit bertarikh hari lain atau tarikh tidak jelas, pesanan akan melalui semakan manual dan pautan muat turun tidak akan dibuka secara automatik.</p>
-<p>Sila pastikan bayaran dibuat pada hari anda menghantar pesanan.</p>
+<p>1. Buat bayaran pada hari yang sama anda menghantar pesanan.</p>
+<p>2. Selepas bayar, muat naik resit pembayaran.</p>
+<p>3. Kami akan semak bayaran dahulu sebelum menghantar aplikasi PRO.</p>
+<p>Jika bayaran dibuat pada hari lain, pesanan akan disemak secara manual.</p>
 <button type="button" id="close-payment-notice" class="button primary payment-notice-close">Saya faham</button>
 </div>
 </dialog>
@@ -55,7 +55,7 @@
 <img id="duitnow-qr" src="assets/duitnow-qr.svg" alt="QR DuitNow EarnPlayApps" hidden>
 <div id="qr-missing" class="qr-missing"><strong>Imbas QR ini untuk meneruskan pembayaran</strong><span>Gunakan aplikasi bank atau Touch ’n Go eWallet untuk membuat bayaran.</span></div>
 </div>
-<div class="checkout-qr-copy"><strong>Imbas QR ini untuk meneruskan pembayaran</strong><p>Gunakan aplikasi bank atau Touch ’n Go eWallet. Pastikan jumlah bayaran sama tepat dengan harga aplikasi.</p><span class="checkout-payment-tag">DUITNOW QR · TNG PERSONAL</span></div>
+
 </div>
 <div class="checkout-fields checkout-fields-single">
 <label>Jumlah yang dibayar (RM)<input id="paid-amount" name="Jumlah dibayar pelanggan (RM)" type="number" min="0.01" step="0.01" required placeholder="Contoh: 49.90"></label>
