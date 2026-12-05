@@ -152,6 +152,17 @@ function renderAppDetail(detail, app) {
   const useCases = Array.isArray(app.useCases) ? app.useCases : [];
   const downloadURL = safeDownloadURL(app.download);
   const isAvailable = Boolean(downloadURL && ["Available", "Beta testing"].includes(app.status));
+  const calculatorGallery = app.id === "e-calculator" ? `
+    <section class="sc-gallery" aria-label="Smart Calculator interface previews">
+      <div class="sc-gallery-heading"><div><div class="eyebrow">APP INTERFACE</div><h2>Lihat paparan Smart Calculator</h2><p>Pratonton susun atur dan beberapa fungsi utama aplikasi.</p></div><span>4 PAPARAN</span></div>
+      <div class="sc-gallery-grid">
+        <article class="sc-shot"><div class="sc-device"><div class="sc-screen"><div class="sc-status"><span>9:41</span><span>● ● ●</span></div><div class="sc-appbar"><span>☰</span><b><i>Smart</i> Calculator</b><span>◷</span></div><div class="sc-display"><small>125 × 8</small><strong>1,000</strong></div><div class="sc-quick"><span>√</span><span>x²</span><span>%</span><span>1/x</span><span>Ans</span></div><div class="sc-keys"><i>AC</i><i>±</i><i>%</i><i class="op">÷</i><i>7</i><i>8</i><i>9</i><i class="op">×</i><i>4</i><i>5</i><i>6</i><i class="op">−</i><i>1</i><i>2</i><i>3</i><i class="op">+</i><i class="zero">0</i><i>.</i><i class="equal">=</i></div></div></div><h3>Kalkulator utama</h3><p>Kiraan asas dengan keypad yang jelas.</p></article>
+        <article class="sc-shot"><div class="sc-device"><div class="sc-screen"><div class="sc-status"><span>9:41</span><span>● ● ●</span></div><div class="sc-appbar"><span>‹</span><b>Calculation Tools</b><span>⌕</span></div><div class="sc-screen-title">Pilih kategori</div><div class="sc-category-grid"><div><b>％</b><span>Percentage</span></div><div><b>＄</b><span>Currency</span></div><div><b>↔</b><span>Length</span></div><div><b>℃</b><span>Temperature</span></div><div><b>⚖</b><span>Weight</span></div><div><b>◷</b><span>Time</span></div></div></div></div><h3>Kategori pengiraan</h3><p>Pilih alat mengikut jenis pengiraan.</p></article>
+        <article class="sc-shot"><div class="sc-device"><div class="sc-screen"><div class="sc-status"><span>9:41</span><span>● ● ●</span></div><div class="sc-appbar"><span>‹</span><b>Currency Converter</b><span>⋯</span></div><div class="sc-field"><small>AMOUNT</small><strong>100.00</strong><span>MYR · Malaysian Ringgit</span></div><div class="sc-swap">⇅</div><div class="sc-field"><small>CONVERTED AMOUNT</small><strong>21.20</strong><span>USD · US Dollar</span></div><div class="sc-rate">Contoh paparan sahaja</div><div class="sc-action">Convert currency</div></div></div><h3>Penukar mata wang</h3><p>Pratonton paparan penukaran mata wang.</p></article>
+        <article class="sc-shot"><div class="sc-device"><div class="sc-screen"><div class="sc-status"><span>9:41</span><span>● ● ●</span></div><div class="sc-appbar"><span>‹</span><b>Unit Converter</b><span>⋯</span></div><div class="sc-screen-title">Temperature</div><div class="sc-field"><small>FROM</small><strong>25</strong><span>°C · Celsius</span></div><div class="sc-swap">⇅</div><div class="sc-field"><small>TO</small><strong>77</strong><span>°F · Fahrenheit</span></div><div class="sc-rate">Contoh paparan sahaja</div><div class="sc-action">Convert unit</div></div></div><h3>Penukar unit</h3><p>Contoh paparan pengiraan suhu dan unit.</p></article>
+      </div>
+      <p class="sc-gallery-note">Nota: Ini ialah visual pratonton antara muka untuk laman web, bukan tangkapan skrin terus daripada peranti.</p>
+    </section>` : "";
   detail.innerHTML = `
     <div class="product-detail">
       <a class="product-back product-back-top" href="store.html">← ALL PRODUCTS</a>
@@ -166,6 +177,7 @@ function renderAppDetail(detail, app) {
         </div>
         <div class="product-preview-wrap product-icon-wrap"><div class="preview-glow"></div>${appIconMarkup(app.previewType, "product-detail-icon")}<span class="preview-caption">OFFICIAL PRODUCT ICON</span></div>
       </section>
+      ${calculatorGallery}
       <section class="product-description"><div class="eyebrow">THE PRODUCT</div><h2>Designed around your everyday tasks.</h2><p>${escapeHTML(app.description)}</p></section>
       <section class="product-features"><div class="eyebrow">WHAT YOU CAN DO</div><h2>Features built around real use.</h2><div class="feature-list">${features.map((feature) => `<div class="feature"><span aria-hidden="true">✓</span><span>${escapeHTML(feature)}</span></div>`).join("")}</div></section>
       <section class="product-usecases"><div class="eyebrow">MADE FOR REAL LIFE</div><h2>Useful in more ways.</h2><div class="usecase-grid">${useCases.map((item, i) => `<article><span>0${i+1}</span><p>${escapeHTML(item)}</p></article>`).join("")}</div></section>
