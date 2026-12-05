@@ -801,3 +801,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 /* Payment assistance form controls */
 .checkout-fields textarea{width:100%;min-height:110px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#0a142b;color:var(--text);font:inherit;font-weight:500;resize:vertical}
 .checkout-fields input:focus,.checkout-fields select:focus,.checkout-fields textarea:focus{border-color:#c58b45;outline:2px solid #c58b4530}
+
+
+/* Clear Free / Pro actions on product pricing cards */
+.pricing-card .plan-action{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;margin-top:auto;padding:12px 10px;border:1px solid transparent;border-radius:11px;font-size:10px;font-weight:950;letter-spacing:.45px;text-align:center;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.pricing-card .plan-action span{font-size:16px;line-height:1}
+.pricing-card .plan-action:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.pricing-card .plan-action-free{border-color:#8de0bd88;background:linear-gradient(110deg,#b5f0d8,#54c99a);color:#10291f;box-shadow:0 8px 22px #54c99a24}
+.pricing-card .plan-action-pro{border-color:#ffedbd;background:linear-gradient(110deg,#f0d79b,#c28a40);color:#2b2113;box-shadow:0 8px 22px #c28a4030}
+.pricing-card .plan-action-disabled{border-color:#ffffff20;background:#ffffff08;color:#8995ad;cursor:not-allowed}
+@media(max-width:480px){.pricing-card .plan-action{font-size:9px;padding:11px 7px;min-height:42px}}
