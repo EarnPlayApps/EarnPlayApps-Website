@@ -21,7 +21,7 @@ function safeDownloadURL(value) {
 function appIconMarkup(type, extraClass = "") {
   const icons = { convert: "all-convert-icon.svg", qr: "qr-scanner-icon.svg", calculator: "e-calculator-icon.svg" };
   const file = icons[type] || icons.convert;
-  const names = { convert: "All Convert", qr: "QR Scanner", calculator: "E-Calculator" };
+  const names = { convert: "All Convert", qr: "QR Scanner", calculator: "Smart Calculator" };
   return `<img class="product-app-icon ${extraClass}" src="assets/${file}" alt="${names[type] || "EarnPlayApps app"} icon" loading="lazy">`;
 }
 
@@ -36,7 +36,7 @@ function previewMarkup(type, compact = false) {
     </div>`;
   if (type === "calculator") return `
     <div class="${cls} preview-calculator">
-      <div class="preview-topline"><span>E-CALCULATOR</span><i>•••</i></div>
+      <div class="preview-topline"><span>SMART CALCULATOR</span><i>•••</i></div>
       <div class="calc-display"><small>125 × 8</small><strong>1,000</strong></div>
       <div class="calc-keys"><i>AC</i><i>±</i><i>%</i><i class="calc-op">÷</i><i>7</i><i>8</i><i>9</i><i class="calc-op">×</i><i>4</i><i>5</i><i>6</i><i class="calc-op">−</i><i>1</i><i>2</i><i>3</i><i class="calc-op">+</i><i class="calc-zero">0</i><i>.</i><i class="calc-equal">=</i></div>
     </div>`;
@@ -83,7 +83,12 @@ function renderPricing(app) {
   const saving = launchOffer
     ? "RM" + (Number(originalPrice.replace(/[^0-9.]/g, "")) - Number(currentPrice.replace(/[^0-9.]/g, ""))).toFixed(2)
     : "";
-  const campaign = launchOffer ? `
+  const freeOnly = isLaunched && !lifetime;
+  const campaign = freeOnly ? `
+    <section class="launch-campaign">
+      <div class="campaign-topline"><span>✦ OFFICIAL EARNPLAYAPPS RELEASE ✦</span><b>AVAILABLE NOW</b></div>
+      <div class="campaign-soon-copy"><h2>Smart Calculator is ready.</h2><p>Download and use the core calculator experience free. No paid plan is required.</p></div>
+    </section>` : launchOffer ? `
     <section class="launch-campaign" aria-label="Exclusive launch promotion">
       <div class="campaign-glints" aria-hidden="true">✦　✧　✦　✧　✦</div>
       <div class="campaign-topline"><span>✦ OFFICIAL EARNPLAYAPPS LAUNCH ✦</span><b>LIMITED LAUNCH OFFER</b></div>
@@ -115,7 +120,7 @@ function renderPricing(app) {
   return `
     <section class="product-pricing">
       ${campaign}
-      <div class="pricing-heading"><div><div class="eyebrow">FLEXIBLE ACCESS OPTIONS</div><h2>Choose what works for you.</h2><p>Explore the available plans and find the right level of access.</p></div><span class="pricing-status pricing-status-live">${isLaunched ? "✦ AVAILABLE NOW" : "COMING SOON"}</span></div>
+      <div class="pricing-heading"><div><div class="eyebrow">FLEXIBLE ACCESS OPTIONS</div><h2>${freeOnly ? "Free to use." : "Choose what works for you."}</h2><p>${freeOnly ? "Smart Calculator is available to download at no cost." : "Explore the available plans and find the right level of access."}</p></div><span class="pricing-status pricing-status-live">${isLaunched ? "✦ AVAILABLE NOW" : "COMING SOON"}</span></div>
       <div class="pricing-grid">
         ${visiblePlans.map((plan) => {
           const price = plan.name === "Free" ? "RM0" : (plan.monthly || plan.yearly || plan.lifetime || "To be announced");
@@ -123,7 +128,7 @@ function renderPricing(app) {
           return `<article class="pricing-card"><span class="plan-name">${escapeHTML(plan.name)}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p><span class="plan-coming">${plan.name === "Free" ? "Start with the essentials" : "Plan details"}</span></article>`;
         }).join("")}
       </div>
-      <p class="pricing-disclaimer">All prices are in Malaysian Ringgit (MYR). Lifetime launch pricing is a one-time payment with no recurring Lifetime subscription fee.</p>
+      <p class="pricing-disclaimer">${freeOnly ? "Smart Calculator is free to download. Advertisements may be displayed in the app." : "All prices are in Malaysian Ringgit (MYR). Lifetime launch pricing is a one-time payment with no recurring Lifetime subscription fee."}</p>
     </section>`;
 }
 
@@ -155,7 +160,7 @@ function renderAppDetail(detail, app) {
       <section class="product-features"><div class="eyebrow">WHAT YOU CAN DO</div><h2>Features built around real use.</h2><div class="feature-list">${features.map((feature) => `<div class="feature"><span aria-hidden="true">✓</span><span>${escapeHTML(feature)}</span></div>`).join("")}</div></section>
       <section class="product-usecases"><div class="eyebrow">MADE FOR REAL LIFE</div><h2>Useful in more ways.</h2><div class="usecase-grid">${useCases.map((item, i) => `<article><span>0${i+1}</span><p>${escapeHTML(item)}</p></article>`).join("")}</div></section>
       ${renderPricing(app)}
-      <aside class="product-release"><div><span class="purchase-label">OFFICIAL RELEASE</span><strong>${isAvailable ? "Ready to download" : "Preparing for release"}</strong><small>We will publish the verified release here when testing is complete.</small></div>${isAvailable ? `<a class="button primary" href="${downloadURL}" rel="noopener">Download APK →</a>` : '<span class="purchase-disabled">Downloads and checkout are not open yet.</span>'}</aside>
+      <aside class="product-release"><div><span class="purchase-label">OFFICIAL RELEASE</span><strong>${isAvailable ? "Ready to download" : "Preparing for release"}</strong><small>${isAvailable ? "Official Android APK · Version " + escapeHTML(app.version) : "We will publish the verified release here when testing is complete."}</small></div>${isAvailable ? `<a class="button primary" href="${downloadURL}" rel="noopener">Download APK →</a>` : '<span class="purchase-disabled">Downloads and checkout are not open yet.</span>'}</aside>
       <div class="product-support"><p>Questions about ${escapeHTML(app.name)}?</p><a href="support.html">Contact EarnPlayApps support →</a></div>
       <a class="product-back" href="store.html">← Explore the complete product collection</a>
     </div>`;
@@ -184,7 +189,8 @@ loadApps();
 function renderStoreCard(app) {
   const id = encodeURIComponent(app.id);
   const launchPromo = app.id === "all-convert" && app.status === "Available" ? '<span class="card-launch-promo">✦ 50% OFF · LAUNCH SPECIAL ✦</span>' : "";
-  const starting = app.plans?.find((plan) => plan.name === "Pro Monthly")?.monthly || "Coming soon";
+  const monthlyPlan = app.plans?.find((plan) => plan.name === "Pro Monthly");
+  const starting = monthlyPlan?.monthly || (app.status === "Available" ? "Free" : "Coming soon");
   return `
     <article class="store-product-card">
       <a class="store-card-visual store-card-icon-visual" href="app.html?id=${id}" aria-label="Explore ${escapeHTML(app.name)}">${appIconMarkup(app.previewType)}<span class="visual-open">EXPLORE PRODUCT ↗</span></a>
@@ -192,7 +198,7 @@ function renderStoreCard(app) {
         <div class="studio-signature"><img src="assets/epa-mark.svg" alt="" aria-hidden="true"><span>AN EARNPLAYAPPS PRODUCT</span></div>
         <div class="store-card-kicker"><span>${escapeHTML(app.category)}</span><span class="status">${escapeHTML(app.status)}</span></div>${launchPromo}
         <h3>${escapeHTML(app.name)}</h3><p>${escapeHTML(app.tagline)}</p>
-        <div class="store-card-bottom"><span><small>PRO MONTHLY PROPOSAL</small><b>${priceText(starting)}<i>/mo</i></b></span><a class="card-link" href="app.html?id=${id}">Discover product →</a></div>
+        <div class="store-card-bottom"><span><small>${monthlyPlan ? "PRO MONTHLY PROPOSAL" : (app.status === "Available" ? "DOWNLOAD" : "ACCESS")}</small><b>${priceText(starting)}${monthlyPlan ? "<i>/mo</i>" : ""}</b></span><a class="card-link" href="app.html?id=${id}">Discover product →</a></div>
       </div>
     </article>`;
 }
