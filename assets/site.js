@@ -77,6 +77,8 @@ function renderPricing(app) {
   const plans = Array.isArray(app.plans) ? app.plans : [];
   const isLaunched = app.status === "Available";
   const lifetime = plans.find((plan) => plan.name === "Pro Lifetime");
+  const freePlan = plans.find((plan) => plan.name === "Free");
+  const freeDownload = isLaunched ? safeDownloadURL(app.download) : null;
   const launchOffer = Boolean(isLaunched && lifetime && lifetime.lifetime && lifetime.lifetimeOriginal && lifetime.discountPercent === 50);
   const currentPrice = lifetime?.lifetime || "";
   const originalPrice = lifetime?.lifetimeOriginal || "";
@@ -87,7 +89,7 @@ function renderPricing(app) {
   const campaign = freeOnly ? `
     <section class="launch-campaign">
       <div class="campaign-topline"><span>✦ OFFICIAL EARNPLAYAPPS RELEASE ✦</span><b>AVAILABLE NOW</b></div>
-      <div class="campaign-soon-copy"><h2>Smart Calculator is ready.</h2><p>Download and use the core calculator experience free. No paid plan is required.</p></div>
+      <div class="campaign-soon-copy"><h2>${escapeHTML(app.name)} is ready.</h2><p>Download the free version directly. No payment is required.</p></div>
     </section>` : launchOffer ? `
     <section class="launch-campaign" aria-label="Exclusive launch promotion">
       <div class="campaign-glints" aria-hidden="true">✦　✧　✦　✧　✦</div>
@@ -106,8 +108,8 @@ function renderPricing(app) {
           <div class="campaign-price-old">Regular price <s>${priceText(originalPrice)}</s></div>
           <strong class="campaign-price">${priceText(currentPrice)}</strong>
           <span class="campaign-saving">YOU SAVE ${saving}</span>
-          <a class="campaign-cta" href="checkout.html?app=${encodeURIComponent(app.id)}">GET LIFETIME ACCESS <span>→</span></a>
-          <small class="campaign-payment-note">One-time payment · Lifetime access</small>
+          <a class="campaign-cta" href="checkout.html?app=${encodeURIComponent(app.id)}">BAYAR & DAPATKAN PRO <span>→</span></a>
+          <small class="campaign-payment-note">Bayaran sekali sahaja melalui DuitNow QR · PRO dihantar selepas bayaran disahkan</small>
         </div>
       </div>
       <div class="campaign-bottom"><span>✦ SPECIAL LAUNCH PRICING</span><span>EXCLUSIVE TO EARNPLAYAPPS</span><span>✦ 50% SAVINGS ✦</span></div>
@@ -116,19 +118,27 @@ function renderPricing(app) {
       <div class="campaign-topline"><span>✦ EARNPLAYAPPS PRODUCT ✦</span><b>COMING SOON</b></div>
       <div class="campaign-soon-copy"><h2>Own it. Keep it. Forever.</h2><p>Exclusive Lifetime launch pricing will be revealed when this app is officially available.</p></div>
     </section>`;
-  const visiblePlans = launchOffer ? plans.filter((plan) => plan.name !== "Pro Lifetime") : plans;
+  const visiblePlans = plans.filter((plan) => plan.name === "Free" || plan.name === "Pro Lifetime");
   return `
     <section class="product-pricing">
       ${campaign}
-      <div class="pricing-heading"><div><div class="eyebrow">FLEXIBLE ACCESS OPTIONS</div><h2>${freeOnly ? "Free to use." : "Choose what works for you."}</h2><p>${freeOnly ? "Smart Calculator is available to download at no cost." : "Explore the available plans and find the right level of access."}</p></div><span class="pricing-status pricing-status-live">${isLaunched ? "✦ AVAILABLE NOW" : "COMING SOON"}</span></div>
+      <div class="pricing-heading"><div><div class="eyebrow">PILIH AKSES APLIKASI</div><h2>Download Free atau dapatkan Pro.</h2><p>Free boleh dimuat turun terus. Untuk Pro, buat bayaran dahulu dan APK Pro dihantar selepas bayaran disahkan.</p></div><span class="pricing-status pricing-status-live">${isLaunched ? "✦ AVAILABLE NOW" : "COMING SOON"}</span></div>
       <div class="pricing-grid">
         ${visiblePlans.map((plan) => {
-          const price = plan.name === "Free" ? "RM0" : (plan.monthly || plan.yearly || plan.lifetime || "To be announced");
-          const period = plan.name === "Free" ? "Forever free" : plan.monthly ? "per month" : plan.yearly ? "per year" : "one-time payment";
-          return `<article class="pricing-card"><span class="plan-name">${escapeHTML(plan.name)}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p><span class="plan-coming">${plan.name === "Free" ? "Start with the essentials" : "Plan details"}</span></article>`;
+          const isFree = plan.name === "Free";
+          const price = isFree ? "RM0" : (plan.lifetime || "Harga akan diumumkan");
+          const period = isFree ? "Percuma · Muat turun terus" : "Bayaran sekali sahaja · Seumur hidup";
+          const action = isFree
+            ? (freeDownload
+              ? `<a class="plan-action plan-action-free" href="${freeDownload}" rel="noopener">FREE DOWNLOAD <span>↓</span></a>`
+              : '<span class="plan-action plan-action-disabled" aria-disabled="true">FREE APK BELUM TERSEDIA</span>')
+            : (isLaunched
+              ? `<a class="plan-action plan-action-pro" href="checkout.html?app=${encodeURIComponent(app.id)}">BAYAR & DAPATKAN PRO <span>→</span></a>`
+              : '<span class="plan-action plan-action-disabled" aria-disabled="true">BELUM DIBUKA</span>');
+          return `<article class="pricing-card ${isFree ? "pricing-free" : "pricing-pro"}"><span class="plan-name">${isFree ? "FREE VERSION" : "PRO LIFETIME"}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${action}</article>`;
         }).join("")}
       </div>
-      <p class="pricing-disclaimer">${freeOnly ? "Smart Calculator is free to download. Advertisements may be displayed in the app." : "All prices are in Malaysian Ringgit (MYR). Lifetime launch pricing is a one-time payment with no recurring Lifetime subscription fee."}</p>
+      <p class="pricing-disclaimer">Free: muat turun terus dan iklan mungkin dipaparkan. Pro: bayar melalui QR DuitNow, hantar maklumat dan resit, kemudian kami sahkan bayaran sebelum APK Pro tanpa iklan dihantar. Tiada langganan mingguan, bulanan atau tahunan.</p>
     </section>`;
 }
 
