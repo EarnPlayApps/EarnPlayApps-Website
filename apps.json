@@ -121,27 +121,28 @@
   },
   {
     "id": "e-calculator",
-    "name": "E-Calculator",
+    "name": "Smart Calculator",
     "category": "Utilities",
-    "tagline": "Everyday calculations with a clean, capable interface.",
-    "description": "E-Calculator is being developed around a clear everyday calculator experience, with additional practical calculation tools kept easy to find. The visual direction retains its distinctive orange identity while keeping the interface comfortable for daily use.",
-    "status": "In development",
-    "version": "Coming soon",
-    "icon": "EC",
-    "theme": "blue",
+    "tagline": "Everyday calculations, made simple.",
+    "description": "Smart Calculator is an Android calculator for everyday arithmetic and practical calculations. It keeps the familiar calculator experience clear and easy to use, with additional calculation tools available in one app.",
+    "status": "Available",
+    "version": "1.0",
+    "icon": "SC",
+    "theme": "orange",
     "previewType": "calculator",
-    "audience": "For students, home users, workers and anyone who needs quick calculations throughout the day.",
+    "audience": "For students, households, workers and anyone who needs quick, convenient calculations.",
     "features": [
-      "A clear everyday calculator layout",
-      "Responsive keypad designed for phone screens",
-      "Additional practical calculator tools",
-      "Consistent orange product identity",
-      "Simple controls designed for quick access"
+      "Basic arithmetic: addition, subtraction, multiplication and division",
+      "Percentage calculations for everyday use",
+      "A clear calculator keypad and readable results",
+      "Additional practical calculation tools in one app",
+      "A bright, mobile-friendly interface",
+      "Calculation tools designed for quick everyday use"
     ],
     "useCases": [
-      "Daily arithmetic and quick calculations",
-      "Study and work calculations",
-      "Access extra calculation tools when needed"
+      "Work out everyday sums and percentages",
+      "Handle quick calculations for study, work and home",
+      "Access practical calculation tools from one place"
     ],
     "plans": [
       {
@@ -149,33 +150,9 @@
         "monthly": "RM0",
         "yearly": "RM0",
         "lifetime": "RM0",
-        "description": "Core calculator functions at no cost."
-      },
-      {
-        "name": "Pro Monthly",
-        "monthly": "RM3.90",
-        "yearly": null,
-        "lifetime": null,
-        "description": "Pro access billed monthly."
-      },
-      {
-        "name": "Pro Yearly",
-        "monthly": null,
-        "yearly": "RM24.90",
-        "lifetime": null,
-        "description": "A lower-cost option for regular users."
-      },
-      {
-        "name": "Pro Lifetime",
-        "monthly": null,
-        "yearly": null,
-        "lifetime": "RM39.90",
-        "description": "One-time payment for lifetime Pro access, subject to the final published terms.",
-        "lifetimeOriginal": "RM79.80",
-        "discountPercent": 50,
-        "promoLabel": "LAUNCH PROMO"
+        "description": "Use Smart Calculator free. The app may display advertisements."
       }
     ],
-    "download": null
+    "download": "https://github.com/EarnPlayApps/Easy-Calculator/releases/download/v1.0/Smart-Calculator-v1.0.apk"
   }
 ]
