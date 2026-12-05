@@ -797,3 +797,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .access-badge{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:6px 11px;border-radius:7px;font-size:9px;font-weight:950;letter-spacing:1.1px}
 .access-free{border:1px solid #8ec8a866;background:#8ec8a81a;color:#a9dfb9}
 .access-pro{border:1px solid #d9b56b88;background:linear-gradient(120deg,#d9b56b25,#c58b4520);color:#f1d59c}
+
+/* Payment assistance form controls */
+.checkout-fields textarea{width:100%;min-height:110px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#0a142b;color:var(--text);font:inherit;font-weight:500;resize:vertical}
+.checkout-fields input:focus,.checkout-fields select:focus,.checkout-fields textarea:focus{border-color:#c58b45;outline:2px solid #c58b4530}
