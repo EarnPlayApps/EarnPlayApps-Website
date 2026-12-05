@@ -190,6 +190,9 @@ function renderStoreCard(app) {
   const id = encodeURIComponent(app.id);
   const launchPromo = app.id === "all-convert" && app.status === "Available" ? '<span class="card-launch-promo">✦ 50% OFF · LAUNCH SPECIAL ✦</span>' : "";
   const monthlyPlan = app.plans?.find((plan) => plan.name === "Pro Monthly");
+  const hasFree = app.plans?.some((plan) => plan.name === "Free");
+  const hasPro = app.plans?.some((plan) => plan.name.startsWith("Pro"));
+  const accessBadges = `<div class="store-access-badges">${hasFree ? '<span class="access-badge access-free">FREE</span>' : ""}${hasPro ? '<span class="access-badge access-pro">PRO</span>' : ""}</div>`;
   const starting = monthlyPlan?.monthly || (app.status === "Beta testing" && app.download ? "Beta download" : (app.status === "Available" ? "Free" : "Coming soon"));
   return `
     <article class="store-product-card">
@@ -198,6 +201,7 @@ function renderStoreCard(app) {
         <div class="studio-signature"><img src="assets/epa-mark.svg" alt="" aria-hidden="true"><span>AN EARNPLAYAPPS PRODUCT</span></div>
         <div class="store-card-kicker"><span>${escapeHTML(app.category)}</span><span class="status">${escapeHTML(app.status)}</span></div>${launchPromo}
         <h3>${escapeHTML(app.name)}</h3><p>${escapeHTML(app.tagline)}</p>
+        ${accessBadges}
         <div class="store-card-bottom"><span><small>${monthlyPlan ? "PRO MONTHLY PROPOSAL" : (app.status === "Beta testing" && app.download ? "BETA APK" : (app.status === "Available" ? "DOWNLOAD" : "ACCESS"))}</small><b>${priceText(starting)}${monthlyPlan ? "<i>/mo</i>" : ""}</b></span><a class="card-link" href="app.html?id=${id}">Discover product →</a></div>
       </div>
     </article>`;
