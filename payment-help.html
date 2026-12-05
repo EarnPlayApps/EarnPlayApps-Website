@@ -10,7 +10,7 @@
 <label>Nama penuh *<input name="Nama" type="text" maxlength="100" autocomplete="name" required></label>
 <label>Nombor telefon *<input name="Nombor telefon" type="tel" maxlength="25" autocomplete="tel" required></label>
 <label>E-mel *<input name="E-mel" type="email" maxlength="150" autocomplete="email" required></label>
-<label>Aplikasi yang dibeli *<select name="Aplikasi dibeli" required><option value="">Pilih aplikasi</option><option>QR Scanner</option><option>Smart Calculator</option><option>All Convert</option><option>Produk lain</option></select></label>
+<label>Aplikasi berkaitan<input id="help-product-display" type="text" value="Tidak dinyatakan" readonly><input id="help-product-value" name="Aplikasi dibeli" type="hidden" value="Tidak dinyatakan"></label>
 <label>Jenis masalah *<select name="Jenis masalah" required><option value="">Pilih jenis masalah</option><option>Pembayaran tidak berjaya</option><option>Duit telah ditolak tetapi belum disahkan</option><option>Masalah menghantar resit</option><option>Belum menerima aplikasi PRO</option><option>Lain-lain</option></select></label>
 <label>Jumlah dibayar (RM) *<input name="Jumlah dibayar (RM)" type="number" min="0.01" step="0.01" required></label>
 <label>Tarikh pembayaran *<input name="Tarikh pembayaran" type="date" required></label>
@@ -25,4 +25,6 @@
 <p class="checkout-footnote">Penghantaran borang ini tidak mengesahkan pembayaran atau membuka pautan muat turun secara automatik. Aplikasi PRO hanya dihantar selepas bayaran disahkan dalam akaun penerima.</p>
 <button class="button primary checkout-submit" type="submit">Hantar permohonan <span>→</span></button>
 </form></main>
-<footer><a class="brand" href="index.html"><img class="brand-mark" src="assets/epa-mark.svg" alt=""><span class="brand-name">EarnPlayApps<small>Independent software studio</small></span></a><div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="payment-help.html">Support</a></div><small>© <span id="year"></span> EarnPlayApps</small></footer><script src="assets/site.js"></script></body></html>
+<footer><a class="brand" href="index.html"><img class="brand-mark" src="assets/epa-mark.svg" alt=""><span class="brand-name">EarnPlayApps<small>Independent software studio</small></span></a><div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="payment-help.html">Support</a></div><small>© <span id="year"></span> EarnPlayApps</small></footer><script>
+(()=>{const params=new URLSearchParams(location.search),id=params.get("app"),items={"qr-scanner":"QR Scanner","e-calculator":"Smart Calculator","all-convert":"All Convert"};const value=items[id]||"Tidak dinyatakan";document.getElementById("help-product-display").value=value;document.getElementById("help-product-value").value=value;})();
+</script><script src="assets/site.js"></script></body></html>
