@@ -19,6 +19,9 @@
 <input type="hidden" name="_captcha" value="true">
 <input type="hidden" name="_next" value="https://earnplayapps-website.earnplayapps.workers.dev/order-received.html">
 <input type="hidden" name="Order ID" id="order-id">
+<input type="hidden" name="Tarikh pesanan (Malaysia)" id="order-date">
+<input type="hidden" name="Status semakan tarikh" id="date-review-status">
+<input type="hidden" name="Status semakan jumlah" id="amount-review-status">
 <input type="text" name="_honey" class="checkout-honey" tabindex="-1" autocomplete="off">
 <div class="checkout-section-title"><span>01</span><div><h2>Maklumat pelanggan</h2><p>Isi maklumat untuk penghantaran aplikasi.</p></div></div>
 <div class="checkout-fields">
@@ -36,6 +39,7 @@
 <div class="checkout-total"><span>Jumlah perlu dibayar</span><strong id="order-total">Pilih aplikasi</strong><input type="hidden" id="price-field" name="Jumlah bayaran"></div>
 <div class="checkout-divider"></div>
 <div class="checkout-section-title"><span>02</span><div><h2>Bayaran DuitNow</h2><p>Bayar jumlah tepat seperti yang dipaparkan di atas.</p></div></div>
+<div class="notice" style="margin:0 0 18px">Auto-release pautan muat turun PRO hanya tersedia untuk pembayaran yang dibuat pada hari yang sama dengan tarikh pesanan. Jika resit bertarikh hari lain atau tarikh tidak jelas, pesanan akan melalui semakan manual dan pautan muat turun tidak akan dibuka secara automatik. Sila pastikan bayaran dibuat pada hari anda menghantar pesanan.</div>
 <div class="checkout-qr-panel">
 <div class="checkout-qr-frame">
 <img id="duitnow-qr" src="assets/duitnow-qr.svg" alt="QR DuitNow EarnPlayApps" hidden>
@@ -44,8 +48,12 @@
 <div class="checkout-qr-copy"><strong>Imbas untuk membuat bayaran</strong><p>Gunakan aplikasi bank atau Touch ’n Go eWallet. Pastikan jumlah bayaran sama tepat dengan harga aplikasi.</p><span class="checkout-payment-tag">DUITNOW QR · TNG PERSONAL</span></div>
 </div>
 <div class="checkout-fields checkout-fields-single">
-<label>Rujukan transaksi (jika dipaparkan)<input name="Rujukan transaksi" type="text" maxlength="80" placeholder="Nombor rujukan transaksi"></label>
-<label class="receipt-field">Lampirkan resit pembayaran <span class="required-mark">WAJIB</span><input id="receipt-file" name="attachment" type="file" accept="image/jpeg,image/png,image/webp" required><small>Format JPG, PNG atau WEBP. Saiz maksimum 10 MB.</small></label>
+<label>Jumlah yang dibayar (RM)<input id="paid-amount" name="Jumlah dibayar pelanggan (RM)" type="number" min="0.01" step="0.01" required placeholder="Contoh: 49.90"></label>
+<label>Nombor rujukan transaksi <span class="required-mark">*</span><input name="Rujukan transaksi" type="text" maxlength="80" required placeholder="Nombor rujukan transaksi"></label>
+<label>Tarikh pembayaran <span class="required-mark">*</span><input id="payment-date" name="Tarikh pembayaran" type="date" required></label>
+<label>Anggaran masa pembayaran <span class="required-mark">*</span><input name="Masa pembayaran" type="time" required></label>
+<label>Bank / penyedia pembayaran <span class="required-mark">*</span><input name="Bank atau penyedia pembayaran" type="text" maxlength="80" required placeholder="Contoh: Maybank, CIMB, Bank Islam, TNG eWallet"></label>
+<label class="receipt-field">Lampirkan resit pembayaran <span class="required-mark">WAJIB</span><input id="receipt-file" name="attachment" type="file" accept="image/jpeg,image/png,image/webp" required><small>Format JPG, PNG atau WEBP. Saiz maksimum 10 MB. <span class="required-mark">*</span></small></label>
 </div>
 <label class="checkout-consent"><input type="checkbox" required> Saya mengesahkan maklumat pesanan adalah betul dan memahami pesanan akan diproses selepas bayaran disemak.</label>
 <button id="submit-order" class="button primary checkout-submit" type="submit" disabled>Hantar pesanan <span>→</span></button>
