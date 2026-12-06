@@ -152,30 +152,30 @@ function renderAppDetail(detail, app) {
   const useCases = Array.isArray(app.useCases) ? app.useCases : [];
   const downloadURL = safeDownloadURL(app.download);
   const isAvailable = Boolean(downloadURL && ["Available", "Beta testing"].includes(app.status));
-  const calculatorGallery = app.id === "e-calculator" ? `
-    <section class="sc-gallery" aria-label="Smart Calculator interface previews">
-      <div class="sc-gallery-heading"><div><div class="eyebrow">APP INTERFACE</div><h2>Lihat paparan Smart Calculator</h2><p>Pratonton susun atur dan beberapa fungsi utama aplikasi.</p></div><span>4 PAPARAN</span></div>
-      <div class="sc-gallery-grid">
-        <article class="sc-shot"><div class="sc-device"><div class="sc-screen"><div class="sc-status"><span>9:41</span><span>● ● ●</span></div><div class="sc-appbar"><span>☰</span><b><i>Smart</i> Calculator</b><span>◷</span></div><div class="sc-display"><small>125 × 8</small><strong>1,000</strong></div><div class="sc-quick"><span>√</span><span>x²</span><span>%</span><span>1/x</span><span>Ans</span></div><div class="sc-keys"><i>AC</i><i>±</i><i>%</i><i class="op">÷</i><i>7</i><i>8</i><i>9</i><i class="op">×</i><i>4</i><i>5</i><i>6</i><i class="op">−</i><i>1</i><i>2</i><i>3</i><i class="op">+</i><i class="zero">0</i><i>.</i><i class="equal">=</i></div></div></div><h3>Kalkulator utama</h3><p>Kiraan asas dengan keypad yang jelas.</p></article>
-        <article class="sc-shot"><div class="sc-device"><div class="sc-screen"><div class="sc-status"><span>9:41</span><span>● ● ●</span></div><div class="sc-appbar"><span>‹</span><b>Calculation Tools</b><span>⌕</span></div><div class="sc-screen-title">Pilih kategori</div><div class="sc-category-grid"><div><b>％</b><span>Percentage</span></div><div><b>＄</b><span>Currency</span></div><div><b>↔</b><span>Length</span></div><div><b>℃</b><span>Temperature</span></div><div><b>⚖</b><span>Weight</span></div><div><b>◷</b><span>Time</span></div></div></div></div><h3>Kategori pengiraan</h3><p>Pilih alat mengikut jenis pengiraan.</p></article>
-        <article class="sc-shot"><div class="sc-device"><div class="sc-screen"><div class="sc-status"><span>9:41</span><span>● ● ●</span></div><div class="sc-appbar"><span>‹</span><b>Currency Converter</b><span>⋯</span></div><div class="sc-field"><small>AMOUNT</small><strong>100.00</strong><span>MYR · Malaysian Ringgit</span></div><div class="sc-swap">⇅</div><div class="sc-field"><small>CONVERTED AMOUNT</small><strong>21.20</strong><span>USD · US Dollar</span></div><div class="sc-rate">Contoh paparan sahaja</div><div class="sc-action">Convert currency</div></div></div><h3>Penukar mata wang</h3><p>Pratonton paparan penukaran mata wang.</p></article>
-        <article class="sc-shot"><div class="sc-device"><div class="sc-screen"><div class="sc-status"><span>9:41</span><span>● ● ●</span></div><div class="sc-appbar"><span>‹</span><b>Unit Converter</b><span>⋯</span></div><div class="sc-screen-title">Temperature</div><div class="sc-field"><small>FROM</small><strong>25</strong><span>°C · Celsius</span></div><div class="sc-swap">⇅</div><div class="sc-field"><small>TO</small><strong>77</strong><span>°F · Fahrenheit</span></div><div class="sc-rate">Contoh paparan sahaja</div><div class="sc-action">Convert unit</div></div></div><h3>Penukar unit</h3><p>Contoh paparan pengiraan suhu dan unit.</p></article>
-      </div>
-      <div class="sc-gallery-controls" aria-label="Kawalan slider">
-        <button class="sc-gallery-arrow" type="button" data-gallery-prev aria-label="Paparan sebelumnya">‹</button>
-        <span class="sc-gallery-position" aria-live="polite">1 / 4</span>
-        <button class="sc-gallery-arrow" type="button" data-gallery-next aria-label="Paparan seterusnya">›</button>
-      </div>
-      <p class="sc-gallery-note">Nota: Ini ialah visual pratonton antara muka untuk laman web, bukan tangkapan skrin terus daripada peranti.</p>
-    </section>` : "";
-  const productGallery = app.id === "e-calculator" ? calculatorGallery : `
-    <section class="sc-gallery product-preview-gallery" aria-label="${escapeHTML(app.name)} interface preview">
-      <div class="sc-gallery-heading"><div><div class="eyebrow">APP INTERFACE</div><h2>Kenali paparan ${escapeHTML(app.name)}</h2><p>Pratonton susun atur aplikasi. Screenshot sebenar akan menggantikan visual pratonton apabila aset tersedia.</p></div><span>PREVIEW</span></div>
-      <div class="product-preview-slider" role="region" aria-label="Swipe untuk melihat pratonton aplikasi" tabindex="0">
-        <article class="product-preview-slide"><div class="product-preview-stage">${previewMarkup(app.previewType)}</div><h3>${escapeHTML(app.name)} — paparan utama</h3><p>${escapeHTML(app.tagline)}</p></article>
-      </div>
-      <p class="sc-gallery-note">Paparan konsep untuk laman web, bukan tangkapan skrin sebenar daripada aplikasi.</p>
-    </section>`;
+  const screenshotSets = {
+    "e-calculator": [
+      ["assets/screenshots/calculator-01-main.jpg","Kalkulator utama","Paparan utama dan keypad pengiraan."],
+      ["assets/screenshots/calculator-02-categories.jpg","Kategori pengiraan","Pilihan kategori alat pengiraan."],
+      ["assets/screenshots/calculator-03-scientific.jpg","Kalkulator saintifik","Paparan fungsi trigonometri saintifik."],
+      ["assets/screenshots/calculator-04-currency.jpg","Penukar mata wang","Paparan alat penukaran mata wang."],
+      ["assets/screenshots/calculator-05-length.jpg","Penukar panjang","Paparan alat penukaran unit panjang."]
+    ],
+    "all-convert": [
+      ["assets/screenshots/convert-01-home.jpg","Paparan utama","Skrin utama All Convert."],
+      ["assets/screenshots/convert-02-file-ready.jpg","Fail dipilih","Paparan selepas fail dipilih."],
+      ["assets/screenshots/convert-03-format-selected.jpg","Format dipilih","Paparan pilihan format penukaran."],
+      ["assets/screenshots/convert-04-text-converted.jpg","Hasil penukaran teks","Paparan hasil penukaran fail teks."],
+      ["assets/screenshots/convert-05-csv-to-json.jpg","CSV kepada JSON","Paparan hasil penukaran CSV kepada JSON."]
+    ]
+  };
+  const screenshots = screenshotSets[app.id] || [];
+  const productGallery = screenshots.length ?
+    '<section class="sc-gallery actual-shot-gallery" aria-label="' + escapeHTML(app.name) + ' screenshots">' +
+      '<div class="sc-gallery-heading"><div><div class="eyebrow">APP SCREENSHOTS</div><h2>Lihat paparan sebenar ' + escapeHTML(app.name) + '</h2><p>Rakaman skrin daripada aplikasi sebenar.</p></div><span>5 PAPARAN</span></div>' +
+      '<div class="actual-gallery-viewport" role="region" aria-label="Slider screenshot aplikasi" tabindex="0"><div class="actual-gallery-track">' +
+      screenshots.map(function(item,i){ return '<article class="actual-gallery-slide"><button class="actual-gallery-image" type="button" data-enlarge aria-label="Besarkan screenshot ' + (i+1) + '"><img src="' + item[0] + '" alt="' + escapeHTML(app.name + " — " + item[1]) + '" loading="' + (i===0?"eager":"lazy") + '" width="860" height="1864"></button><h3>' + escapeHTML(item[1]) + '</h3><p>' + escapeHTML(item[2]) + '</p></article>'; }).join("") +
+      '</div></div><div class="actual-gallery-controls"><button type="button" data-gallery-prev aria-label="Paparan sebelumnya">‹</button><span class="sc-gallery-position" aria-live="polite">1 / 5</span><button type="button" data-gallery-next aria-label="Paparan seterusnya">›</button></div></section>' :
+    '<section class="sc-gallery actual-shot-gallery" aria-label="' + escapeHTML(app.name) + ' screenshots pending"><div class="sc-gallery-heading"><div><div class="eyebrow">APP SCREENSHOTS</div><h2>Galeri ' + escapeHTML(app.name) + '</h2><p>Screenshot sebenar sedang disediakan.</p></div><span>DALAM PROSES</span></div><p class="sc-gallery-note">Paparan galeri akan dikemas kini apabila rakaman skrin sebenar tersedia.</p></section>';
 
   detail.innerHTML = `
     <div class="product-detail">
@@ -201,32 +201,32 @@ function renderAppDetail(detail, app) {
       <a class="product-back" href="store.html">← Explore the complete product collection</a>
     </div>`;
 
-  const gallery = detail.querySelector(".sc-gallery-grid");
+  const gallery = detail.querySelector(".actual-gallery-viewport");
   if (gallery) {
-    const slides = Array.from(gallery.querySelectorAll(".sc-shot"));
+    const slides = Array.from(gallery.querySelectorAll(".actual-gallery-slide"));
     const previous = detail.querySelector("[data-gallery-prev]");
     const next = detail.querySelector("[data-gallery-next]");
     const position = detail.querySelector(".sc-gallery-position");
     let active = 0;
     const updateGallery = () => {
-      const center = gallery.scrollLeft + 10;
-      active = slides.reduce((best, slide, index) =>
-        Math.abs(slide.offsetLeft - center) < Math.abs(slides[best].offsetLeft - center) ? index : best, 0);
-      if (position) position.textContent = `${active + 1} / ${slides.length}`;
+      const center = gallery.scrollLeft + gallery.clientWidth / 2;
+      active = slides.reduce((best, slide, index) => Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center) < Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - center) ? index : best, 0);
+      if (position) position.textContent = (active + 1) + " / " + slides.length;
       if (previous) previous.disabled = active === 0;
       if (next) next.disabled = active === slides.length - 1;
     };
-    const goTo = (index) => {
-      const target = Math.max(0, Math.min(slides.length - 1, index));
-      gallery.scrollTo({ left: slides[target].offsetLeft - slides[0].offsetLeft, behavior: "smooth" });
-    };
+    const goTo = (index) => { const target = Math.max(0, Math.min(slides.length - 1, index)); gallery.scrollTo({left:slides[target].offsetLeft - slides[0].offsetLeft,behavior:"smooth"}); };
     previous?.addEventListener("click", () => goTo(active - 1));
     next?.addEventListener("click", () => goTo(active + 1));
-    gallery.addEventListener("scroll", () => window.requestAnimationFrame(updateGallery), { passive: true });
-    gallery.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowRight") { event.preventDefault(); goTo(active + 1); }
-      if (event.key === "ArrowLeft") { event.preventDefault(); goTo(active - 1); }
-    });
+    gallery.addEventListener("scroll", () => window.requestAnimationFrame(updateGallery), {passive:true});
+    gallery.addEventListener("keydown", (event) => { if(event.key==="ArrowRight"){event.preventDefault();goTo(active+1);} if(event.key==="ArrowLeft"){event.preventDefault();goTo(active-1);} });
+    detail.querySelectorAll("[data-enlarge]").forEach((button) => button.addEventListener("click", () => {
+      const img = button.querySelector("img"); if(!img) return;
+      const overlay = document.createElement("div"); overlay.className="screenshot-lightbox";
+      const close = document.createElement("button"); close.type="button"; close.setAttribute("aria-label","Tutup"); close.textContent="×";
+      const large = document.createElement("img"); large.src=img.src; large.alt=img.alt;
+      overlay.append(close,large); overlay.addEventListener("click",(event)=>{if(event.target===overlay||event.target===close)overlay.remove();}); document.body.appendChild(overlay);
+    }));
     updateGallery();
   }
 }
