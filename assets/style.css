@@ -884,3 +884,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .sc-action{padding:8px;font-size:9px}
 @media(max-width:850px){.sc-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-device{max-width:185px}}
 @media(max-width:520px){.sc-gallery{padding:18px 13px}.sc-gallery-grid{gap:10px}.sc-shot{padding:9px}.sc-device{max-width:170px}.sc-screen{aspect-ratio:0.78/1}.sc-gallery-heading{align-items:flex-start;flex-direction:column}}
+
+/* Responsive swipeable product preview galleries */
+.sc-gallery-grid{display:flex!important;gap:22px;overflow-x:auto;overflow-y:hidden;padding:8px 2px 18px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.sc-gallery-grid .sc-shot{flex:0 0 min(300px,78vw);max-width:300px;scroll-snap-align:start}
+.product-preview-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:8px 2px 18px}
+.product-preview-slide{flex:0 0 min(560px,100%);scroll-snap-align:start;min-width:0}
+.product-preview-stage{min-height:300px;display:grid;place-items:center;padding:clamp(18px,4vw,34px);border:1px solid rgba(115,130,160,.16);border-radius:24px;background:linear-gradient(145deg,#f8fbff,#edf2fb);overflow:hidden}
+.product-preview-stage .ui-preview{width:min(100%,330px);max-width:330px;margin:0 auto}
+.product-preview-slide h3{margin:16px 0 5px;font-size:1.05rem}
+.product-preview-slide p{margin:0;color:var(--muted,#64748b)}
+@media(max-width:640px){.sc-gallery-grid .sc-shot{flex-basis:78vw}.product-preview-stage{min-height:270px;padding:14px}.product-preview-slide{flex-basis:100%}}
