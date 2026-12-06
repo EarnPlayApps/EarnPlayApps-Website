@@ -163,6 +163,15 @@ function renderAppDetail(detail, app) {
       </div>
       <p class="sc-gallery-note">Nota: Ini ialah visual pratonton antara muka untuk laman web, bukan tangkapan skrin terus daripada peranti.</p>
     </section>` : "";
+  const productGallery = app.id === "e-calculator" ? calculatorGallery : `
+    <section class="sc-gallery product-preview-gallery" aria-label="${escapeHTML(app.name)} interface preview">
+      <div class="sc-gallery-heading"><div><div class="eyebrow">APP INTERFACE</div><h2>Kenali paparan ${escapeHTML(app.name)}</h2><p>Pratonton susun atur aplikasi. Screenshot sebenar akan menggantikan visual pratonton apabila aset tersedia.</p></div><span>PREVIEW</span></div>
+      <div class="product-preview-slider" role="region" aria-label="Swipe untuk melihat pratonton aplikasi" tabindex="0">
+        <article class="product-preview-slide"><div class="product-preview-stage">${previewMarkup(app.previewType)}</div><h3>${escapeHTML(app.name)} — paparan utama</h3><p>${escapeHTML(app.tagline)}</p></article>
+      </div>
+      <p class="sc-gallery-note">Paparan konsep untuk laman web, bukan tangkapan skrin sebenar daripada aplikasi.</p>
+    </section>`;
+
   detail.innerHTML = `
     <div class="product-detail">
       <a class="product-back product-back-top" href="store.html">← ALL PRODUCTS</a>
@@ -177,7 +186,7 @@ function renderAppDetail(detail, app) {
         </div>
         <div class="product-preview-wrap product-icon-wrap"><div class="preview-glow"></div>${appIconMarkup(app.previewType, "product-detail-icon")}<span class="preview-caption">OFFICIAL PRODUCT ICON</span></div>
       </section>
-      ${calculatorGallery}
+      ${productGallery}
       <section class="product-description"><div class="eyebrow">THE PRODUCT</div><h2>Designed around your everyday tasks.</h2><p>${escapeHTML(app.description)}</p></section>
       <section class="product-features"><div class="eyebrow">WHAT YOU CAN DO</div><h2>Features built around real use.</h2><div class="feature-list">${features.map((feature) => `<div class="feature"><span aria-hidden="true">✓</span><span>${escapeHTML(feature)}</span></div>`).join("")}</div></section>
       <section class="product-usecases"><div class="eyebrow">MADE FOR REAL LIFE</div><h2>Useful in more ways.</h2><div class="usecase-grid">${useCases.map((item, i) => `<article><span>0${i+1}</span><p>${escapeHTML(item)}</p></article>`).join("")}</div></section>
