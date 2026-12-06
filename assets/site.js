@@ -161,6 +161,11 @@ function renderAppDetail(detail, app) {
         <article class="sc-shot"><div class="sc-device"><div class="sc-screen"><div class="sc-status"><span>9:41</span><span>● ● ●</span></div><div class="sc-appbar"><span>‹</span><b>Currency Converter</b><span>⋯</span></div><div class="sc-field"><small>AMOUNT</small><strong>100.00</strong><span>MYR · Malaysian Ringgit</span></div><div class="sc-swap">⇅</div><div class="sc-field"><small>CONVERTED AMOUNT</small><strong>21.20</strong><span>USD · US Dollar</span></div><div class="sc-rate">Contoh paparan sahaja</div><div class="sc-action">Convert currency</div></div></div><h3>Penukar mata wang</h3><p>Pratonton paparan penukaran mata wang.</p></article>
         <article class="sc-shot"><div class="sc-device"><div class="sc-screen"><div class="sc-status"><span>9:41</span><span>● ● ●</span></div><div class="sc-appbar"><span>‹</span><b>Unit Converter</b><span>⋯</span></div><div class="sc-screen-title">Temperature</div><div class="sc-field"><small>FROM</small><strong>25</strong><span>°C · Celsius</span></div><div class="sc-swap">⇅</div><div class="sc-field"><small>TO</small><strong>77</strong><span>°F · Fahrenheit</span></div><div class="sc-rate">Contoh paparan sahaja</div><div class="sc-action">Convert unit</div></div></div><h3>Penukar unit</h3><p>Contoh paparan pengiraan suhu dan unit.</p></article>
       </div>
+      <div class="sc-gallery-controls" aria-label="Kawalan slider">
+        <button class="sc-gallery-arrow" type="button" data-gallery-prev aria-label="Paparan sebelumnya">‹</button>
+        <span class="sc-gallery-position" aria-live="polite">1 / 4</span>
+        <button class="sc-gallery-arrow" type="button" data-gallery-next aria-label="Paparan seterusnya">›</button>
+      </div>
       <p class="sc-gallery-note">Nota: Ini ialah visual pratonton antara muka untuk laman web, bukan tangkapan skrin terus daripada peranti.</p>
     </section>` : "";
   const productGallery = app.id === "e-calculator" ? calculatorGallery : `
@@ -195,6 +200,35 @@ function renderAppDetail(detail, app) {
       <div class="product-support"><p>Questions about ${escapeHTML(app.name)}?</p><a href="support.html">Contact EarnPlayApps support →</a></div>
       <a class="product-back" href="store.html">← Explore the complete product collection</a>
     </div>`;
+
+  const gallery = detail.querySelector(".sc-gallery-grid");
+  if (gallery) {
+    const slides = Array.from(gallery.querySelectorAll(".sc-shot"));
+    const previous = detail.querySelector("[data-gallery-prev]");
+    const next = detail.querySelector("[data-gallery-next]");
+    const position = detail.querySelector(".sc-gallery-position");
+    let active = 0;
+    const updateGallery = () => {
+      const center = gallery.scrollLeft + gallery.clientWidth * 0.35;
+      active = slides.reduce((best, slide, index) =>
+        Math.abs(slide.offsetLeft - center) < Math.abs(slides[best].offsetLeft - center) ? index : best, 0);
+      if (position) position.textContent = `${active + 1} / ${slides.length}`;
+      if (previous) previous.disabled = active === 0;
+      if (next) next.disabled = active === slides.length - 1;
+    };
+    const goTo = (index) => {
+      const target = Math.max(0, Math.min(slides.length - 1, index));
+      gallery.scrollTo({ left: slides[target].offsetLeft - slides[0].offsetLeft, behavior: "smooth" });
+    };
+    previous?.addEventListener("click", () => goTo(active - 1));
+    next?.addEventListener("click", () => goTo(active + 1));
+    gallery.addEventListener("scroll", () => window.requestAnimationFrame(updateGallery), { passive: true });
+    gallery.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") { event.preventDefault(); goTo(active + 1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); goTo(active - 1); }
+    });
+    updateGallery();
+  }
 }
 
 async function loadApps() {
