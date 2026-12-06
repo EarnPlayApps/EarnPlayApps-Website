@@ -209,7 +209,7 @@ function renderAppDetail(detail, app) {
     const position = detail.querySelector(".sc-gallery-position");
     let active = 0;
     const updateGallery = () => {
-      const center = gallery.scrollLeft + gallery.clientWidth * 0.35;
+      const center = gallery.scrollLeft + 10;
       active = slides.reduce((best, slide, index) =>
         Math.abs(slide.offsetLeft - center) < Math.abs(slides[best].offsetLeft - center) ? index : best, 0);
       if (position) position.textContent = `${active + 1} / ${slides.length}`;
