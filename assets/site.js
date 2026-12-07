@@ -54,7 +54,7 @@ function previewMarkup(type, compact = false) {
 
 function renderAppCard(app) {
   const id = encodeURIComponent(app.id);
-  const launchPromo = app.id === "all-convert" && app.status === "Available" ? '<span class="card-launch-promo">✦ 50% OFF · LAUNCH SPECIAL ✦</span>' : "";
+  const launchPromo = "";
   return `
     <article class="app-card">
       <a class="app-card-visual app-card-icon-visual" href="app.html?id=${id}" aria-label="Explore ${escapeHTML(app.name)}">
@@ -86,7 +86,7 @@ function renderPricing(app) {
     ? "RM" + (Number(originalPrice.replace(/[^0-9.]/g, "")) - Number(currentPrice.replace(/[^0-9.]/g, ""))).toFixed(2)
     : "";
   const freeOnly = isLaunched && !lifetime;
-  const campaign = freeOnly ? `
+  const campaign = app.id === "all-convert" ? "" : freeOnly ? `
     <section class="launch-campaign">
       <div class="campaign-topline"><span>✦ OFFICIAL EARNPLAYAPPS RELEASE ✦</span><b>AVAILABLE NOW</b></div>
       <div class="campaign-soon-copy"><h2>${escapeHTML(app.name)} is ready.</h2><p>Download the free version directly. No payment is required.</p></div>
@@ -254,7 +254,7 @@ loadApps();
 
 function renderStoreCard(app) {
   const id = encodeURIComponent(app.id);
-  const launchPromo = app.id === "all-convert" && app.status === "Available" ? '<span class="card-launch-promo">✦ 50% OFF · LAUNCH SPECIAL ✦</span>' : "";
+  const launchPromo = "";
   const lifetimePlan = app.plans?.find((plan) => plan.name === "Pro Lifetime");
   const hasFree = app.plans?.some((plan) => plan.name === "Free");
   const hasPro = app.plans?.some((plan) => plan.name.startsWith("Pro"));
