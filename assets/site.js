@@ -109,7 +109,7 @@ function renderPricing(app) {
           <strong class="campaign-price">${priceText(currentPrice)}</strong>
           <span class="campaign-saving">YOU SAVE ${saving}</span>
           <a class="campaign-cta" href="checkout.html?app=${encodeURIComponent(app.id)}">BAYAR & DAPATKAN PRO <span>→</span></a>
-          <small class="campaign-payment-note">Bayaran sekali sahaja melalui DuitNow QR · PRO dihantar selepas bayaran disahkan</small>
+          <small class="campaign-payment-note">Pembayaran automatik belum dibuka. Tawaran akan diaktifkan selepas integrasi Merchant disahkan.</small>
         </div>
       </div>
       <div class="campaign-bottom"><span>✦ SPECIAL LAUNCH PRICING</span><span>EXCLUSIVE TO EARNPLAYAPPS</span><span>✦ 50% SAVINGS ✦</span></div>
@@ -122,7 +122,7 @@ function renderPricing(app) {
   return `
     <section class="product-pricing">
       ${campaign}
-      <div class="pricing-heading"><div><div class="eyebrow">PILIH AKSES APLIKASI</div><h2>Download Free atau dapatkan Pro.</h2><p>Free boleh dimuat turun terus. Untuk Pro, buat bayaran dahulu dan APK Pro dihantar selepas bayaran disahkan.</p></div><span class="pricing-status pricing-status-live">${isLaunched ? "✦ AVAILABLE NOW" : "COMING SOON"}</span></div>
+      <div class="pricing-heading"><div><div class="eyebrow">PILIH AKSES APLIKASI</div><h2>Download Free atau dapatkan Pro.</h2><p>Muat turun Free tersedia jika pautan rasmi disediakan. Pembelian Pro hanya akan dibuka selepas sistem pembayaran automatik disahkan.</p></div><span class="pricing-status pricing-status-live">${isLaunched ? "✦ AVAILABLE NOW" : "COMING SOON"}</span></div>
       <div class="pricing-grid">
         ${visiblePlans.map((plan) => {
           const isFree = plan.name === "Free";
@@ -133,12 +133,12 @@ function renderPricing(app) {
               ? `<a class="plan-action plan-action-free" href="${freeDownload}" rel="noopener">FREE DOWNLOAD <span>↓</span></a>`
               : '<span class="plan-action plan-action-disabled" aria-disabled="true">FREE APK BELUM TERSEDIA</span>')
             : (isLaunched
-              ? `<a class="plan-action plan-action-pro" href="checkout.html?app=${encodeURIComponent(app.id)}">BAYAR & DAPATKAN PRO <span>→</span></a>`
+              ? '<span class="plan-action plan-action-disabled" aria-disabled="true">PEMBELIAN PRO BELUM DIBUKA</span>'
               : '<span class="plan-action plan-action-disabled" aria-disabled="true">BELUM DIBUKA</span>');
           return `<article class="pricing-card ${isFree ? "pricing-free" : "pricing-pro"}"><span class="plan-name">${isFree ? "FREE VERSION" : "PRO LIFETIME"}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${action}</article>`;
         }).join("")}
       </div>
-      <p class="pricing-disclaimer">Free: muat turun terus dan iklan mungkin dipaparkan. Pro: bayar melalui QR DuitNow, hantar maklumat dan resit, kemudian kami sahkan bayaran sebelum APK Pro tanpa iklan dihantar. Tiada langganan mingguan, bulanan atau tahunan.</p>
+      <p class="pricing-disclaimer">Free: akses dan muat turun bergantung pada status produk serta pautan rasmi. Pro: pembelian belum dibuka sementara integrasi pembayaran automatik disiapkan. Tiada pembayaran diterima melalui laman web buat masa ini.</p>
     </section>`;
 }
 
