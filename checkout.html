@@ -39,7 +39,10 @@
 <label>E-mel untuk penghantaran<input name="E-mel pelanggan" type="email" autocomplete="email" maxlength="150" required placeholder="nama@email.com"></label>
 </div>
 <div class="checkout-total"><span>Jumlah perlu dibayar</span><strong id="order-total">Pilih aplikasi</strong><input type="hidden" id="price-field" name="Jumlah bayaran"></div>
-<div class="checkout-divider"></div>
+<section class="checkout-invoice" aria-live="polite" style="margin:18px 0;padding:18px;border:1px solid #c58b4555;border-radius:16px;background:linear-gradient(145deg,#292c30,#1c2023)">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><small style="color:#d7ad69;letter-spacing:1.4px;font-weight:800">INVOIS EARNPLAYAPPS</small><h2 style="margin:5px 0;font-size:18px">Ringkasan pesanan</h2></div><span style="padding:6px 10px;border:1px solid #d6ad6a66;border-radius:30px;color:#f0d5a0;font-size:10px;font-weight:800">DRAF</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px"><div><small style="color:#bdb4a7">Nombor invois</small><strong id="invoice-number" style="display:block;margin-top:4px">Dijana semasa checkout</strong></div><div><small style="color:#bdb4a7">Tarikh</small><strong id="invoice-date" style="display:block;margin-top:4px">—</strong></div><div style="grid-column:1/-1"><small style="color:#bdb4a7">Status bayaran</small><strong id="invoice-payment-status" style="display:block;margin-top:4px;color:#f0d5a0">Menunggu pembayaran / semakan</strong></div></div>
+<p style="margin:12px 0 0;color:#bdb4a7;font-size:11px;line-height:1.6">Invois ini ialah rekod pesanan. Ia bukan bukti bayaran dan tidak mengesahkan transaksi.</p></section>\n<div class="checkout-divider"></div>
 <div class="checkout-section-title"><span>02</span><div><h2>Bayaran DuitNow</h2><p>Bayar jumlah tepat seperti yang dipaparkan di atas.</p></div></div>
 <div class="payment-notice-trigger"><button type="button" id="open-payment-notice" class="payment-notice-button">Baca makluman sebelum pembayaran</button></div>
 <dialog id="payment-notice-dialog" class="payment-notice-dialog" aria-labelledby="payment-notice-title">
@@ -75,5 +78,5 @@
 </form>
 </main>
 <footer><a class="brand" href="index.html"><img class="brand-mark" src="assets/epa-mark.svg" alt=""><span class="brand-name">EarnPlayApps<small>Independent software studio</small></span></a><div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div><small>© <span id="year"></span> EarnPlayApps</small></footer>
-<script src="assets/checkout.js"></script><script src="assets/site.js"></script>
+<script src="assets/payment-core.js"></script><script src="assets/checkout.js"></script><script src="assets/site.js"></script>
 </body></html>
