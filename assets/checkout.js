@@ -1,16 +1,36 @@
 (() => {
-  const form = document.getElementById("order-form"); if (!form) return;
-  const product=document.getElementById("product-select"), productDisplay=document.getElementById("product-display"), helpLink=document.getElementById("payment-help-link"), total=document.getElementById("order-total"), priceField=document.getElementById("price-field"), qr=document.getElementById("duitnow-qr"), missing=document.getElementById("qr-missing"), submit=document.getElementById("submit-order"), status=document.getElementById("checkout-status"), receipt=document.getElementById("receipt-file"), orderId=document.getElementById("order-id");
-  let products=[], productsReady=false, qrLoaded=false, qrFailed=false;
-  const update=()=>{ const option=product.options[product.selectedIndex]; if(productDisplay){productDisplay.value=option&&option.value?option.textContent.trim():"Sila kembali ke halaman produk dan tekan butang Beli PRO";} if(helpLink){helpLink.href=option&&option.dataset.id?"payment-help.html?app="+encodeURIComponent(option.dataset.id):"payment-help.html";} const amount=option&&option.dataset.price, app=products.find(item=>item.id===(option&&option.dataset.id)), available=Boolean(app&&app.status==="Available"); total.textContent=amount?"RM"+Number(amount).toFixed(2):"Pilih aplikasi"; priceField.value=amount?"RM"+Number(amount).toFixed(2):""; submit.disabled=!(amount&&qrLoaded&&productsReady&&available); status.textContent=!productsReady?"Menyemak status aplikasi…":qrFailed?"QR tidak dipaparkan. Sila muat semula halaman.":!qrLoaded?"Imbas QR ini untuk meneruskan pembayaran.":!available?"Aplikasi ini belum tersedia untuk pesanan. Pesanan dibuka selepas keluaran rasmi.":"Lengkapkan maklumat pembayaran dan lampirkan resit sebelum menghantar pesanan."; };
-  const paidAmount=document.getElementById("paid-amount"), paymentDate=document.getElementById("payment-date"), orderDate=document.getElementById("order-date"), dateReview=document.getElementById("date-review-status"), amountReview=document.getElementById("amount-review-status");
-  const malaysiaDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kuala_Lumpur",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-  const selected=new URLSearchParams(location.search).get("app"); if(selected){const option=[...product.options].find(item=>item.dataset.id===selected);if(option)product.value=option.value;}
-  fetch("apps.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{products=Array.isArray(data)?data:[];productsReady=true;update();}).catch(()=>{status.textContent="Status aplikasi tidak dapat disahkan. Pesanan dinyahaktifkan buat sementara.";});
-  qr.hidden=false; qr.addEventListener("load",()=>{qrLoaded=true;qrFailed=false;missing.hidden=true;update();}); qr.addEventListener("error",()=>{qrLoaded=false;qrFailed=true;qr.hidden=true;missing.hidden=false;update();});
-  product.addEventListener("change",update); receipt.addEventListener("change",()=>{const f=receipt.files&&receipt.files[0];if(f&&f.size>10*1024*1024){receipt.value="";status.textContent="Resit melebihi 10 MB. Sila pilih fail yang lebih kecil.";}});
-  form.addEventListener("submit",e=>{const f=receipt.files&&receipt.files[0],o=product.options[product.selectedIndex],a=products.find(item=>item.id===(o&&o.dataset.id));if(!qrLoaded||!f||f.size>10*1024*1024||!a||a.status!=="Available"){e.preventDefault();status.textContent="Pastikan QR dipaparkan dan resit pembayaran dilampirkan (maksimum 10 MB).";return;}const today=malaysiaDate(),dateParts=paymentDate.value.split("/"),normalizedPaymentDate=dateParts.length===3?`${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`:"",sameDay=normalizedPaymentDate===today,expected=Number(o.dataset.price),paid=Number(paidAmount.value);if(!orderId.value)orderId.value="EPA-"+Date.now().toString(36).toUpperCase();orderDate.value=today;dateReview.value=sameDay?"Tarikh sama — layak untuk semakan lanjut, bukan pengesahan automatik":"Tarikh berbeza/tidak sepadan — semakan manual wajib";amountReview.value=Math.abs(paid-expected)<0.005?"Jumlah sepadan":"Jumlah tidak sepadan — semakan manual wajib";if(!sameDay||Math.abs(paid-expected)>=0.005){status.textContent="Pesanan akan dihantar untuk semakan manual. Pautan PRO tidak akan dibuka sehingga bayaran disahkan."; }});
-  const noticeDialog=document.getElementById("payment-notice-dialog"),openNotice=document.getElementById("open-payment-notice"),closeNotice=document.getElementById("close-payment-notice");
-  if(noticeDialog&&openNotice&&closeNotice){openNotice.addEventListener("click",()=>noticeDialog.showModal());closeNotice.addEventListener("click",()=>noticeDialog.close());noticeDialog.addEventListener("click",e=>{if(e.target===noticeDialog)noticeDialog.close();});}
-  update();
+  const appSelect=document.getElementById("app-select"), planSelect=document.getElementById("plan-select");
+  const total=document.getElementById("invoice-total"), status=document.getElementById("checkout-status");
+  const submit=document.getElementById("create-order");
+  if(!appSelect||!planSelect)return;
+  let catalog=[];
+  const money=value=>{if(value==null)return null;const n=Number(String(value).replace(/[^0-9.]/g,""));return Number.isFinite(n)?n:null;};
+  const plansFor=app=>(app.plans||[]).map(plan=>{
+    const fields=[["monthly",plan.monthly],["yearly",plan.yearly],["lifetime",plan.lifetime]];
+    const item=fields.find(([,v])=>v!=null&&money(v)!==null&&money(v)>0);
+    return item?{name:plan.name,price:money(item[1]),label:plan.name+" · RM"+money(item[1]).toFixed(2)}:null;
+  }).filter(Boolean);
+  function updatePlans(){
+    const app=catalog.find(x=>x.id===appSelect.value);
+    planSelect.innerHTML='<option value="">Pilih pelan</option>';
+    if(!app){planSelect.disabled=true;total.textContent="—";return;}
+    plansFor(app).forEach((p,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=p.label;o.dataset.price=p.price;planSelect.appendChild(o);});
+    planSelect.disabled=false;updateTotal();
+  }
+  function updateTotal(){
+    const option=planSelect.selectedOptions[0],price=option&&option.dataset.price;
+    total.textContent=price?"RM"+Number(price).toFixed(2):"—";
+    const app=catalog.find(x=>x.id===appSelect.value);
+    status.textContent=app?"Butiran pesanan sedia. Pembayaran menunggu sambungan API TNG Merchant.":"Pilih aplikasi untuk melihat pelan yang tersedia.";
+  }
+  fetch("apps.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("catalog");return r.json();}).then(data=>{
+    catalog=Array.isArray(data)?data:[];
+    appSelect.innerHTML='<option value="">Pilih aplikasi</option>';
+    catalog.filter(a=>a.status==="Available").forEach(app=>{const o=document.createElement("option");o.value=app.id;o.textContent=app.name;appSelect.appendChild(o);});
+    const requested=new URLSearchParams(location.search).get("app");
+    if(requested&&catalog.some(a=>a.id===requested&&a.status==="Available"))appSelect.value=requested;
+    updatePlans();status.textContent="Katalog dimuatkan. Checkout automatik menunggu sambungan TNG Merchant.";
+  }).catch(()=>{appSelect.innerHTML='<option value="">Katalog tidak tersedia</option>';status.textContent="Katalog tidak dapat dimuatkan. Sila cuba semula.";});
+  appSelect.addEventListener("change",updatePlans);planSelect.addEventListener("change",updateTotal);
+  submit.addEventListener("click",()=>{status.textContent="Pembayaran belum dibuka kerana API TNG Merchant dan webhook belum dikonfigurasikan.";});
 })();
