@@ -2,35 +2,21 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17191d"><meta name="description" content="Checkout automatik EarnPlayApps.">
-<title>Checkout | EarnPlayApps</title>
+<meta name="theme-color" content="#080d20"><meta name="description" content="Status pembelian EarnPlayApps.">
+<meta name="robots" content="noindex,nofollow">
+<title>Pembelian Belum Dibuka | EarnPlayApps</title>
 <link rel="icon" type="image/svg+xml" href="assets/epa-mark.svg"><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="topbar"><a class="brand" href="index.html"><img class="brand-mark" src="assets/epa-mark.svg" alt=""><span class="brand-name">EarnPlayApps<small>Independent software studio</small></span></a><a class="top-cta" href="store.html">← Kembali ke Store</a></header>
 <main class="checkout-wrap">
-<section class="checkout-heading"><div class="eyebrow">EARNPLAYAPPS PAY · AUTOMATED CHECKOUT</div><h1>Checkout <span>automatik.</span></h1><p>Pesanan, invois, pengesahan pembayaran dan penghantaran digital dalam satu aliran.</p></section>
-<section class="checkout-card" id="automated-checkout">
-<div class="checkout-section-title"><span>01</span><div><h2>Butiran pesanan</h2><p>Pilih aplikasi dan pelan yang ingin dibeli.</p></div></div>
-<div class="checkout-fields checkout-fields-single">
-<label>Aplikasi<select id="app-select" required><option value="">Memuatkan katalog…</option></select></label>
-<label>Pelan<select id="plan-select" required disabled><option value="">Pilih aplikasi dahulu</option></select></label>
-<label>Nama pelanggan<input id="customer-name" autocomplete="name" maxlength="100" placeholder="Nama penuh" required></label>
-<label>E-mel penghantaran<input id="customer-email" type="email" autocomplete="email" maxlength="150" placeholder="nama@email.com" required></label>
-<label>Nombor telefon<input id="customer-phone" type="tel" autocomplete="tel" maxlength="25" placeholder="01XXXXXXXX" required></label>
-</div>
-<div class="checkout-total"><span>Jumlah invois</span><strong id="invoice-total">—</strong></div>
-<section class="checkout-invoice" aria-live="polite" style="margin:18px 0;padding:18px;border:1px solid #c58b4555;border-radius:16px;background:linear-gradient(145deg,#292c30,#1c2023)">
-<div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><small style="color:#d7ad69;letter-spacing:1.4px;font-weight:800">EARNPLAYAPPS INVOICE</small><h2 style="margin:5px 0;font-size:18px">Ringkasan invois</h2></div><span style="padding:6px 10px;border:1px solid #d6ad6a66;border-radius:30px;color:#f0d5a0;font-size:10px;font-weight:800">AUTO</span></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px"><div><small style="color:#bdb4a7">Rujukan</small><strong id="invoice-reference" style="display:block;margin-top:4px">Dijana oleh server</strong></div><div><small style="color:#bdb4a7">Tarikh</small><strong id="invoice-date" style="display:block;margin-top:4px">—</strong></div><div style="grid-column:1/-1"><small style="color:#bdb4a7">Status</small><strong id="invoice-status" style="display:block;margin-top:4px;color:#f0d5a0">Menunggu sambungan pembayaran</strong></div></div>
-<p style="margin:12px 0 0;color:#bdb4a7;font-size:11px;line-height:1.6">Nombor invois rasmi akan dijana di server apabila API pembayaran diaktifkan.</p>
-</section>
-<div class="checkout-section-title"><span>02</span><div><h2>Pembayaran TNG Merchant</h2><p>Bayaran akan dijana secara automatik selepas integrasi rasmi disambungkan.</p></div></div>
-<div style="padding:16px;border:1px solid #c58b4540;border-radius:14px;background:#ffffff06;margin:14px 0"><strong style="display:block;margin-bottom:7px">Sambungan TNG Merchant belum diaktifkan</strong><p style="margin:0;color:var(--muted);line-height:1.65">Checkout lama, QR ujian, muat naik resit dan pengesahan manual telah dikeluarkan daripada aliran ini. Pembayaran akan dibuka selepas akses API Merchant dan webhook rasmi dikonfigurasikan. Tiada bayaran akan diminta atau dianggap berjaya buat masa ini.</p></div>
-<button id="create-order" class="button primary checkout-submit" type="button" disabled>Teruskan ke pembayaran <span>→</span></button>
-<p id="checkout-status" class="checkout-status" role="status">Katalog sedang dimuatkan…</p>
+<section class="checkout-heading"><div class="eyebrow">EARNPLAYAPPS STORE</div><h1>Pembelian <span>belum dibuka.</span></h1><p>Semua aplikasi boleh digunakan secara percuma dengan iklan. Pilihan Pro ialah bayaran sekali sahaja untuk membuang iklan selama-lamanya.</p></section>
+<section class="checkout-card">
+<div class="checkout-section-title"><span>01</span><div><h2>Free atau Pro</h2><p>Tiada langganan mingguan, bulanan atau tahunan untuk aplikasi EarnPlayApps.</p></div></div>
+<div class="success-note"><strong>Checkout rasmi sedang disediakan</strong><p>Buat masa ini tiada pembayaran diterima dan tiada maklumat peribadi atau pembayaran perlu diisi di halaman ini. Jangan pindahkan wang atau hantar bukti pembayaran melalui saluran tidak rasmi. Pembelian hanya akan dibuka selepas kaedah pembayaran dan pengesahan transaksi diuji.</p></div>
+<a class="button primary" href="compare.html">Lihat harga dan perbandingan <span>→</span></a>
 </section>
 </main>
 <footer><a class="brand" href="index.html"><img class="brand-mark" src="assets/epa-mark.svg" alt=""><span class="brand-name">EarnPlayApps<small>Independent software studio</small></span></a><div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div><small>© <span id="year"></span> EarnPlayApps</small></footer>
-<script src="assets/checkout.js"></script><script src="assets/site.js"></script>
+<script src="assets/site.js"></script>
 </body></html>
