@@ -30,28 +30,14 @@
         "monthly": "RM0",
         "yearly": "RM0",
         "lifetime": "RM0",
-        "description": "Try the essential conversion workflow with limited usage."
-      },
-      {
-        "name": "Pro Monthly",
-        "monthly": "RM9.90",
-        "yearly": null,
-        "lifetime": null,
-        "description": "Pro access billed monthly."
-      },
-      {
-        "name": "Pro Yearly",
-        "monthly": null,
-        "yearly": "RM59.90",
-        "lifetime": null,
-        "description": "A lower-cost option for regular users."
+        "description": "Gunakan aplikasi secara percuma. Iklan mungkin dipaparkan."
       },
       {
         "name": "Pro Lifetime",
         "monthly": null,
         "yearly": null,
         "lifetime": "RM99.90",
-        "description": "One-time payment for lifetime Pro access.",
+        "description": "Bayaran sekali sahaja untuk membuang iklan selama-lamanya. Tiada langganan mingguan, bulanan atau tahunan.",
         "lifetimeOriginal": "RM199.80",
         "discountPercent": 50,
         "promoLabel": "LAUNCH PROMO"
@@ -93,7 +79,7 @@
         "monthly": "RM0",
         "yearly": "RM0",
         "lifetime": "RM0",
-        "description": "Use the scanner, QR generator, gallery scan and history for free. Advertisements may be displayed."
+        "description": "Gunakan scanner, QR generator, gallery scan dan history secara percuma. Iklan mungkin dipaparkan."
       },
       {
         "name": "Pro Lifetime",
@@ -136,7 +122,7 @@
         "monthly": "RM0",
         "yearly": "RM0",
         "lifetime": "RM0",
-        "description": "Gunakan semua fungsi kalkulator percuma. Iklan mungkin dipaparkan."
+        "description": "Gunakan semua fungsi kalkulator secara percuma. Iklan mungkin dipaparkan."
       },
       {
         "name": "Pro Lifetime",
