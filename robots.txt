@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+Disallow: /order-received.html
+Disallow: /payment-help.html
+
+Sitemap: https://earnplayapps-website.earnplayapps.workers.dev/sitemap.xml
