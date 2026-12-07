@@ -27,15 +27,11 @@
     "plans": [
       {
         "name": "Free",
-        "monthly": "RM0",
-        "yearly": "RM0",
         "lifetime": "RM0",
         "description": "Gunakan aplikasi secara percuma. Iklan mungkin dipaparkan."
       },
       {
         "name": "Pro Lifetime",
-        "monthly": null,
-        "yearly": null,
         "lifetime": "RM99.90",
         "description": "Bayaran sekali sahaja untuk membuang iklan selama-lamanya. Tiada langganan mingguan, bulanan atau tahunan.",
         "lifetimeOriginal": "RM199.80",
@@ -76,15 +72,11 @@
     "plans": [
       {
         "name": "Free",
-        "monthly": "RM0",
-        "yearly": "RM0",
         "lifetime": "RM0",
         "description": "Gunakan scanner, QR generator, gallery scan dan history secara percuma. Iklan mungkin dipaparkan."
       },
       {
         "name": "Pro Lifetime",
-        "monthly": null,
-        "yearly": null,
         "lifetime": "RM9.90",
         "description": "One-time in-app purchase to remove advertisements. No weekly, monthly or yearly subscription."
       }
@@ -119,15 +111,11 @@
     "plans": [
       {
         "name": "Free",
-        "monthly": "RM0",
-        "yearly": "RM0",
         "lifetime": "RM0",
         "description": "Gunakan semua fungsi kalkulator secara percuma. Iklan mungkin dipaparkan."
       },
       {
         "name": "Pro Lifetime",
-        "monthly": null,
-        "yearly": null,
         "lifetime": "RM9.90",
         "description": "Bayaran sekali sahaja untuk membuang iklan selama-lamanya. Tiada langganan mingguan, bulanan atau tahunan."
       }
