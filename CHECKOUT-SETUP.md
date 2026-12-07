@@ -1,19 +1,23 @@
-# EarnPlayApps checkout setup
+# EarnPlayApps automated checkout
 
-Checkout and confirmation pages are implemented. Orders use FormSubmit to email form fields and the attached receipt to earnplayapps@gmail.com. Official documentation: https://formsubmit.co/documentation
+The legacy manual checkout has been retired from the customer flow.
 
-## Required before accepting orders
+## Current state
+- Checkout UI reads available products and paid plans from apps.json.
+- No receipt upload, FormSubmit, static QR payment, bank/date/reference entry, or browser-side payment confirmation is used.
+- The checkout remains closed until the official TNG Merchant API credentials, server-side integration, webhook verification and database are configured.
+- Never treat a browser response, screenshot, QR scan, or customer-submitted receipt as proof of payment.
 
-1. Add the original TNG Personal DuitNow QR image as `assets/duitnow-qr.png`. Do not substitute a generated or unrelated QR.
-2. Make one test submission and click the activation email sent by FormSubmit to earnplayapps@gmail.com. Email delivery is not ready until the recipient is activated.
-3. Change an app's `status` in `apps.json` to `Available` only after its APK is actually ready to send. Checkout checks this status and blocks orders for apps still in development.
-4. Test a submission and confirm the receipt attachment arrives in the inbox.
-5. Complete the Privacy Policy before collecting customer information publicly.
+## Required activation work
+1. Obtain TNG Merchant approval and the official API/integration specification for the merchant account.
+2. Configure a server-side Cloudflare Pages Functions/Worker integration. Keep all API secrets in Cloudflare secrets, never in HTML or JavaScript.
+3. Provision a database for orders, invoice references, payment attempts, webhook events and delivery records.
+4. Implement signed webhook verification, amount/currency/order matching, idempotency and replay protection.
+5. Store paid APKs in private object storage and issue time-limited download links only after verified payment.
+6. Protect the admin dashboard with server-side authentication and role checks.
+7. Test success, failure, timeout, duplicate webhook, wrong amount, refund and expired invoice cases before enabling checkout.
 
-## Customer flow
+## Customer flow after activation
+Choose app and plan -> server creates order/invoice -> TNG Merchant creates payment -> customer completes payment -> verified webhook updates order -> secure APK delivery is enabled.
 
-Choose app -> enter name, phone and email -> pay the exact DuitNow amount -> attach receipt -> submit.
-
-The thank-you page states processing within 24 hours. Payment must be checked manually in the TNG Personal account. A receipt upload is not proof of funds received. After confirmation, EarnPlayApps sends the APK to the customer's email.
-
-FormSubmit documentation describes multipart file attachments with a combined 10 MB limit. Confirm its current service terms before launch.
+This repository does not currently contain confirmed TNG Merchant credentials or an approved merchant API specification. Do not simulate a successful payment or activate downloads until those are supplied and tested.
