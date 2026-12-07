@@ -126,7 +126,7 @@ function renderPricing(app) {
       <div class="pricing-grid">
         ${visiblePlans.map((plan) => {
           const isFree = plan.name === "Free";
-          const price = isFree ? "RM0" : (plan.monthly || plan.yearly || plan.lifetime || "Harga akan diumumkan");
+          const price = isFree ? "RM0" : (plan.lifetime || "Harga akan diumumkan");
           const period = isFree ? "Percuma · Muat turun terus"
             : "Bayaran sekali sahaja · Buang iklan selama-lamanya";
           const action = isFree
