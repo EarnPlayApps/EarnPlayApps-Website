@@ -33,10 +33,7 @@
       {
         "name": "Pro Lifetime",
         "lifetime": "RM99.90",
-        "description": "Bayaran sekali sahaja untuk membuang iklan selama-lamanya. Tiada langganan mingguan, bulanan atau tahunan.",
-        "lifetimeOriginal": "RM199.80",
-        "discountPercent": 50,
-        "promoLabel": "LAUNCH PROMO"
+        "description": "Bayaran sekali sahaja untuk membuang iklan selama-lamanya. Tiada langganan mingguan, bulanan atau tahunan."
       }
     ],
     "download": "https://github.com/EarnPlayApps/All-Convert-Admob/releases/download/allconvert-latest/app-release.apk"
