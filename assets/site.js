@@ -99,7 +99,7 @@ function renderPricing(app) {
           <div class="campaign-app-icon">${appIconMarkup(app.previewType, "campaign-icon")}</div>
           <span class="campaign-product-label">INTRODUCING</span>
           <h2>${escapeHTML(app.name)}</h2>
-          <p>One purchase. Lifetime access. No monthly renewal.</p>
+          <p>One-time purchase. Remove ads permanently. No subscription.</p>
           <div class="campaign-stars" aria-label="Five star launch offer">★　★　★　★　★</div>
         </div>
         <div class="campaign-offer">
@@ -128,9 +128,7 @@ function renderPricing(app) {
           const isFree = plan.name === "Free";
           const price = isFree ? "RM0" : (plan.monthly || plan.yearly || plan.lifetime || "Harga akan diumumkan");
           const period = isFree ? "Percuma · Muat turun terus"
-            : plan.monthly ? "Bayaran bulanan"
-            : plan.yearly ? "Bayaran tahunan"
-            : "Bayaran sekali sahaja · Seumur hidup";
+            : "Bayaran sekali sahaja · Buang iklan selama-lamanya";
           const action = isFree
             ? (freeDownload
               ? `<a class="plan-action plan-action-free" href="${freeDownload}" rel="noopener">FREE DOWNLOAD <span>↓</span></a>`
@@ -257,11 +255,11 @@ loadApps();
 function renderStoreCard(app) {
   const id = encodeURIComponent(app.id);
   const launchPromo = app.id === "all-convert" && app.status === "Available" ? '<span class="card-launch-promo">✦ 50% OFF · LAUNCH SPECIAL ✦</span>' : "";
-  const monthlyPlan = app.plans?.find((plan) => plan.name === "Pro Monthly");
+  const lifetimePlan = app.plans?.find((plan) => plan.name === "Pro Lifetime");
   const hasFree = app.plans?.some((plan) => plan.name === "Free");
   const hasPro = app.plans?.some((plan) => plan.name.startsWith("Pro"));
   const accessBadges = `<div class="store-access-badges">${hasFree ? '<span class="access-badge access-free">FREE</span>' : ""}${hasPro ? '<span class="access-badge access-pro">PRO</span>' : ""}</div>`;
-  const starting = monthlyPlan?.monthly || (app.status === "Beta testing" && app.download ? "Beta download" : (app.status === "Available" ? "Free" : "Coming soon"));
+  const starting = lifetimePlan?.lifetime || (app.status === "Beta testing" && app.download ? "Beta download" : (app.status === "Available" ? "Free" : "Coming soon"));
   return `
     <article class="store-product-card">
       <a class="store-card-visual store-card-icon-visual" href="app.html?id=${id}" aria-label="Explore ${escapeHTML(app.name)}">${appIconMarkup(app.previewType)}<span class="visual-open">EXPLORE PRODUCT ↗</span></a>
@@ -270,7 +268,7 @@ function renderStoreCard(app) {
         <div class="store-card-kicker"><span>${escapeHTML(app.category)}</span><span class="status">${escapeHTML(app.status)}</span></div>${launchPromo}
         <h3>${escapeHTML(app.name)}</h3><p>${escapeHTML(app.tagline)}</p>
         ${accessBadges}
-        <div class="store-card-bottom"><span><small>${monthlyPlan ? "PRO MONTHLY PROPOSAL" : (app.status === "Beta testing" && app.download ? "BETA APK" : (app.status === "Available" ? "DOWNLOAD" : "ACCESS"))}</small><b>${priceText(starting)}${monthlyPlan ? "<i>/mo</i>" : ""}</b></span><a class="card-link" href="app.html?id=${id}">Discover product →</a></div>
+        <div class="store-card-bottom"><span><small>${lifetimePlan ? "PRO · ONE-TIME PAYMENT" : (app.status === "Beta testing" && app.download ? "BETA APK" : (app.status === "Available" ? "DOWNLOAD" : "ACCESS"))}</small><b>${priceText(starting)}</b></span><a class="card-link" href="app.html?id=${id}">Discover product →</a></div>
       </div>
     </article>`;
 }
