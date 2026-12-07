@@ -17,6 +17,6 @@ Mobile-first official studio website starter.
 - Replace draft Privacy Policy and Terms with accurate reviewed documents.
 - Add and verify the official support email.
 - Test every page and download link on mobile.
-- Keep checkout disabled until payment provider, refunds, tax and customer support are ready.
+- Keep checkout disabled until the approved payment provider integration, webhook verification, order database, refunds and secure digital delivery are implemented and tested.
 
-The app directory currently lists All Convert, QR Scanner and E-Calculator as **In development**. No APK download is enabled.
+The live product catalogue and each product's availability/download link are defined in `apps.json`. Checkout remains disabled until the automated payment integration is completed.
