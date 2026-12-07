@@ -108,7 +108,7 @@ function renderPricing(app) {
           <div class="campaign-price-old">Regular price <s>${priceText(originalPrice)}</s></div>
           <strong class="campaign-price">${priceText(currentPrice)}</strong>
           <span class="campaign-saving">YOU SAVE ${saving}</span>
-          <a class="campaign-cta" href="checkout.html?app=${encodeURIComponent(app.id)}">BAYAR & DAPATKAN PRO <span>→</span></a>
+          <span class="campaign-cta campaign-cta-disabled" aria-disabled="true">PEMBELIAN PRO BELUM DIBUKA</span>
           <small class="campaign-payment-note">Pembayaran automatik belum dibuka. Tawaran akan diaktifkan selepas integrasi Merchant disahkan.</small>
         </div>
       </div>
@@ -118,7 +118,7 @@ function renderPricing(app) {
       <div class="campaign-topline"><span>✦ EARNPLAYAPPS PRODUCT ✦</span><b>COMING SOON</b></div>
       <div class="campaign-soon-copy"><h2>Own it. Keep it. Forever.</h2><p>Exclusive Lifetime launch pricing will be revealed when this app is officially available.</p></div>
     </section>`;
-  const visiblePlans = plans.filter((plan) => plan.name === "Free" || plan.name === "Pro Lifetime");
+  const visiblePlans = plans;
   return `
     <section class="product-pricing">
       ${campaign}
@@ -126,8 +126,11 @@ function renderPricing(app) {
       <div class="pricing-grid">
         ${visiblePlans.map((plan) => {
           const isFree = plan.name === "Free";
-          const price = isFree ? "RM0" : (plan.lifetime || "Harga akan diumumkan");
-          const period = isFree ? "Percuma · Muat turun terus" : "Bayaran sekali sahaja · Seumur hidup";
+          const price = isFree ? "RM0" : (plan.monthly || plan.yearly || plan.lifetime || "Harga akan diumumkan");
+          const period = isFree ? "Percuma · Muat turun terus"
+            : plan.monthly ? "Bayaran bulanan"
+            : plan.yearly ? "Bayaran tahunan"
+            : "Bayaran sekali sahaja · Seumur hidup";
           const action = isFree
             ? (freeDownload
               ? `<a class="plan-action plan-action-free" href="${freeDownload}" rel="noopener">FREE DOWNLOAD <span>↓</span></a>`
