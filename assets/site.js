@@ -138,7 +138,7 @@ function renderPricing(app) {
             : (isLaunched
               ? '<span class="plan-action plan-action-disabled" aria-disabled="true">PEMBELIAN PRO BELUM DIBUKA</span>'
               : '<span class="plan-action plan-action-disabled" aria-disabled="true">BELUM DIBUKA</span>');
-          return `<article class="pricing-card ${isFree ? "pricing-free" : "pricing-pro"}"><span class="plan-name">${isFree ? "FREE VERSION" : "PRO LIFETIME"}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${action}</article>`;
+          return `<article class="pricing-card ${isFree ? "pricing-free" : "pricing-pro"}"><span class="plan-name">${escapeHTML(isFree ? "FREE VERSION" : plan.name.toUpperCase())}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${action}</article>`;
         }).join("")}
       </div>
       <p class="pricing-disclaimer">Free: akses dan muat turun bergantung pada status produk serta pautan rasmi. Pro: pembelian belum dibuka sementara integrasi pembayaran automatik disiapkan. Tiada pembayaran diterima melalui laman web buat masa ini.</p>
