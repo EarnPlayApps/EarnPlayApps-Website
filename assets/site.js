@@ -75,71 +75,41 @@ function priceText(value) { return value ? escapeHTML(value) : "—"; }
 
 function renderPricing(app) {
   const plans = Array.isArray(app.plans) ? app.plans : [];
-  const isLaunched = app.status === "Available";
+  const isAllConvert = app.id === "all-convert";
+  if (isAllConvert) {
+    return `
+      <section class="product-pricing">
+        <div class="pricing-heading"><div><div class="eyebrow">PILIH EDISI APLIKASI</div><h2>Standard atau Premium.</h2><p>Kedua-dua edisi mempunyai semua fungsi penukaran yang sama. Perbezaannya hanya pada paparan iklan.</p></div><span class="pricing-status pricing-status-live">AVAILABLE NOW</span></div>
+        <div class="pricing-grid">
+          ${plans.map((plan) => {
+            const premium = plan.name === "Premium";
+            const price = plan.price || "";
+            const access = premium ? "Tanpa iklan" : "Iklan sentiasa dipaparkan";
+            return `<article class="pricing-card ${premium ? "pricing-pro" : "pricing-free"}"><span class="plan-name">${escapeHTML(plan.name.toUpperCase())}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${access}</small><p>${escapeHTML(plan.description)}</p><span class="plan-action plan-action-disabled" aria-disabled="true">PEMBELIAN BELUM DIBUKA</span></article>`;
+          }).join("")}
+        </div>
+        <p class="pricing-disclaimer">Tiada edisi percuma dan tiada langganan mingguan, bulanan atau tahunan. Pembelian hanya akan dibuka selepas pengesahan pembayaran disediakan.</p>
+      </section>`;
+  }
   const lifetime = plans.find((plan) => plan.name === "Pro Lifetime");
   const freePlan = plans.find((plan) => plan.name === "Free");
-  const freeDownload = isLaunched ? safeDownloadURL(app.download) : null;
-  const launchOffer = Boolean(isLaunched && lifetime && lifetime.lifetime && lifetime.lifetimeOriginal && lifetime.discountPercent === 50);
-  const currentPrice = lifetime?.lifetime || "";
-  const originalPrice = lifetime?.lifetimeOriginal || "";
-  const saving = launchOffer
-    ? "RM" + (Number(originalPrice.replace(/[^0-9.]/g, "")) - Number(currentPrice.replace(/[^0-9.]/g, ""))).toFixed(2)
-    : "";
-  const freeOnly = isLaunched && !lifetime;
-  const campaign = app.id === "all-convert" ? "" : freeOnly ? `
-    <section class="launch-campaign">
-      <div class="campaign-topline"><span>✦ OFFICIAL EARNPLAYAPPS RELEASE ✦</span><b>AVAILABLE NOW</b></div>
-      <div class="campaign-soon-copy"><h2>${escapeHTML(app.name)} is ready.</h2><p>Download the free version directly. No payment is required.</p></div>
-    </section>` : launchOffer ? `
-    <section class="launch-campaign" aria-label="Exclusive launch promotion">
-      <div class="campaign-glints" aria-hidden="true">✦　✧　✦　✧　✦</div>
-      <div class="campaign-topline"><span>✦ OFFICIAL EARNPLAYAPPS LAUNCH ✦</span><b>LIMITED LAUNCH OFFER</b></div>
-      <div class="campaign-main">
-        <div class="campaign-product">
-          <div class="campaign-app-icon">${appIconMarkup(app.previewType, "campaign-icon")}</div>
-          <span class="campaign-product-label">INTRODUCING</span>
-          <h2>${escapeHTML(app.name)}</h2>
-          <p>One-time purchase. Remove ads permanently. No subscription.</p>
-          <div class="campaign-stars" aria-label="Five star launch offer">★　★　★　★　★</div>
-        </div>
-        <div class="campaign-offer">
-          <div class="campaign-discount"><span>✦</span><strong>50%</strong><b>OFF</b><span>✦</span></div>
-          <span class="campaign-exclusive">✦ EXCLUSIVE LIFETIME OFFER ✦</span>
-          <div class="campaign-price-old">Regular price <s>${priceText(originalPrice)}</s></div>
-          <strong class="campaign-price">${priceText(currentPrice)}</strong>
-          <span class="campaign-saving">YOU SAVE ${saving}</span>
-          <span class="campaign-cta campaign-cta-disabled" aria-disabled="true">PEMBELIAN PRO BELUM DIBUKA</span>
-          <small class="campaign-payment-note">Pembayaran automatik belum dibuka. Tawaran akan diaktifkan selepas integrasi Merchant disahkan.</small>
-        </div>
-      </div>
-      <div class="campaign-bottom"><span>✦ SPECIAL LAUNCH PRICING</span><span>EXCLUSIVE TO EARNPLAYAPPS</span><span>✦ 50% SAVINGS ✦</span></div>
-    </section>` : `
-    <section class="launch-campaign launch-campaign-soon">
-      <div class="campaign-topline"><span>✦ EARNPLAYAPPS PRODUCT ✦</span><b>COMING SOON</b></div>
-      <div class="campaign-soon-copy"><h2>Own it. Keep it. Forever.</h2><p>Exclusive Lifetime launch pricing will be revealed when this app is officially available.</p></div>
-    </section>`;
+  const freeDownload = app.status === "Available" ? safeDownloadURL(app.download) : null;
   const visiblePlans = plans;
   return `
     <section class="product-pricing">
-      ${campaign}
-      <div class="pricing-heading"><div><div class="eyebrow">PILIH AKSES APLIKASI</div><h2>Download Free atau dapatkan Pro.</h2><p>Muat turun Free tersedia jika pautan rasmi disediakan. Pembelian Pro hanya akan dibuka selepas sistem pembayaran automatik disahkan.</p></div><span class="pricing-status pricing-status-live">${isLaunched ? "✦ AVAILABLE NOW" : "COMING SOON"}</span></div>
+      <div class="pricing-heading"><div><div class="eyebrow">PILIH AKSES APLIKASI</div><h2>Download Free atau dapatkan Pro.</h2><p>Muat turun Free tersedia jika pautan rasmi disediakan. Pembelian Pro hanya akan dibuka selepas sistem pembayaran automatik disahkan.</p></div><span class="pricing-status pricing-status-live">${app.status === "Available" ? "✦ AVAILABLE NOW" : "COMING SOON"}</span></div>
       <div class="pricing-grid">
         ${visiblePlans.map((plan) => {
           const isFree = plan.name === "Free";
           const price = isFree ? "RM0" : (plan.lifetime || "Harga akan diumumkan");
-          const period = isFree ? "Percuma · Muat turun terus"
-            : "Bayaran sekali sahaja · Buang iklan selama-lamanya";
+          const period = isFree ? "Percuma · Muat turun terus" : "Bayaran sekali sahaja · Buang iklan selama-lamanya";
           const action = isFree
-            ? (freeDownload
-              ? `<a class="plan-action plan-action-free" href="${freeDownload}" rel="noopener">FREE DOWNLOAD <span>↓</span></a>`
-              : '<span class="plan-action plan-action-disabled" aria-disabled="true">FREE APK BELUM TERSEDIA</span>')
-            : (isLaunched
-              ? '<span class="plan-action plan-action-disabled" aria-disabled="true">PEMBELIAN PRO BELUM DIBUKA</span>'
-              : '<span class="plan-action plan-action-disabled" aria-disabled="true">BELUM DIBUKA</span>');
+            ? (freeDownload ? `<a class="plan-action plan-action-free" href="${freeDownload}" rel="noopener">FREE DOWNLOAD <span>↓</span></a>` : '<span class="plan-action plan-action-disabled" aria-disabled="true">FREE APK BELUM TERSEDIA</span>')
+            : '<span class="plan-action plan-action-disabled" aria-disabled="true">PEMBELIAN PRO BELUM DIBUKA</span>';
           return `<article class="pricing-card ${isFree ? "pricing-free" : "pricing-pro"}"><span class="plan-name">${escapeHTML(isFree ? "FREE VERSION" : plan.name.toUpperCase())}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${action}</article>`;
         }).join("")}
       </div>
-      <p class="pricing-disclaimer">Free: akses dan muat turun bergantung pada status produk serta pautan rasmi. Pro: pembelian belum dibuka sementara integrasi pembayaran automatik disiapkan. Tiada pembayaran diterima melalui laman web buat masa ini.</p>
+      <p class="pricing-disclaimer">Pembelian Pro belum dibuka sementara integrasi pembayaran disiapkan.</p>
     </section>`;
 }
 
@@ -197,7 +167,7 @@ function renderAppDetail(detail, app) {
       <section class="product-features"><div class="eyebrow">WHAT YOU CAN DO</div><h2>Features built around real use.</h2><div class="feature-list">${features.map((feature) => `<div class="feature"><span aria-hidden="true">✓</span><span>${escapeHTML(feature)}</span></div>`).join("")}</div></section>
       <section class="product-usecases"><div class="eyebrow">MADE FOR REAL LIFE</div><h2>Useful in more ways.</h2><div class="usecase-grid">${useCases.map((item, i) => `<article><span>0${i+1}</span><p>${escapeHTML(item)}</p></article>`).join("")}</div></section>
       ${renderPricing(app)}
-      <aside class="product-release"><div><span class="purchase-label">OFFICIAL RELEASE</span><strong>${isAvailable ? (app.status === "Beta testing" ? "Beta APK ready to download" : "Ready to download") : "Preparing for release"}</strong><small>${isAvailable ? (app.status === "Beta testing" ? "Public beta APK · Version " : "Official Android APK · Version ") + escapeHTML(app.version) : "We will publish the verified release here when testing is complete."}</small></div>${isAvailable ? `<a class="button primary" href="${downloadURL}" rel="noopener">${app.status === "Beta testing" ? "Download Beta APK →" : "Download APK →"}</a>` : '<span class="purchase-disabled">Downloads and checkout are not open yet.</span>'}</aside>
+      <aside class="product-release"><div><span class="purchase-label">OFFICIAL RELEASE</span><strong>${app.id === "all-convert" ? "Pilih edisi sebelum muat turun" : (isAvailable ? (app.status === "Beta testing" ? "Beta APK ready to download" : "Ready to download") : "Preparing for release")}</strong><small>${app.id === "all-convert" ? "Pautan muat turun akan dibuka selepas sistem pembelian Standard dan Premium disahkan." : (isAvailable ? (app.status === "Beta testing" ? "Public beta APK · Version " : "Official Android APK · Version ") + escapeHTML(app.version) : "We will publish the verified release here when testing is complete.")}</small></div>${app.id === "all-convert" ? '<span class="purchase-disabled">PEMBELIAN BELUM DIBUKA</span>' : (isAvailable ? `<a class="button primary" href="${downloadURL}" rel="noopener">${app.status === "Beta testing" ? "Download Beta APK →" : "Download APK →"}</a>` : '<span class="purchase-disabled">Downloads and checkout are not open yet.</span>')}</aside>
       <div class="product-support"><p>Questions about ${escapeHTML(app.name)}?</p><a href="support.html">Contact EarnPlayApps support →</a></div>
       <a class="product-back" href="store.html">← Explore the complete product collection</a>
     </div>`;
@@ -256,10 +226,11 @@ function renderStoreCard(app) {
   const id = encodeURIComponent(app.id);
   const launchPromo = "";
   const lifetimePlan = app.plans?.find((plan) => plan.name === "Pro Lifetime");
+  const standardPlan = app.plans?.find((plan) => plan.name === "Standard");
   const hasFree = app.plans?.some((plan) => plan.name === "Free");
-  const hasPro = app.plans?.some((plan) => plan.name.startsWith("Pro"));
-  const accessBadges = `<div class="store-access-badges">${hasFree ? '<span class="access-badge access-free">FREE</span>' : ""}${hasPro ? '<span class="access-badge access-pro">PRO</span>' : ""}</div>`;
-  const starting = lifetimePlan?.lifetime || (app.status === "Beta testing" && app.download ? "Beta download" : (app.status === "Available" ? "Free" : "Coming soon"));
+  const hasPro = app.plans?.some((plan) => plan.name.startsWith("Pro") || plan.name === "Premium");
+  const accessBadges = `<div class="store-access-badges">${app.id === "all-convert" ? '<span class="access-badge access-free">STANDARD</span><span class="access-badge access-pro">PREMIUM</span>' : `${hasFree ? '<span class="access-badge access-free">FREE</span>' : ""}${hasPro ? '<span class="access-badge access-pro">PRO</span>' : ""}`}</div>`;
+  const starting = app.id === "all-convert" ? (standardPlan?.price || "RM9.90") : (lifetimePlan?.lifetime || (app.status === "Beta testing" && app.download ? "Beta download" : (app.status === "Available" ? "Free" : "Coming soon")));
   return `
     <article class="store-product-card">
       <a class="store-card-visual store-card-icon-visual" href="app.html?id=${id}" aria-label="Explore ${escapeHTML(app.name)}">${appIconMarkup(app.previewType)}<span class="visual-open">EXPLORE PRODUCT ↗</span></a>
