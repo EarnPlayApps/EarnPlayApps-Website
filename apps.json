@@ -26,14 +26,14 @@
     ],
     "plans": [
       {
-        "name": "Free",
-        "lifetime": "RM0",
-        "description": "Gunakan aplikasi secara percuma. Iklan mungkin dipaparkan."
+        "name": "Standard",
+        "price": "RM9.90",
+        "description": "Semua fungsi penukaran tersedia. Iklan sentiasa dipaparkan dan tidak boleh dibuang."
       },
       {
-        "name": "Pro Lifetime",
-        "lifetime": "RM99.90",
-        "description": "Bayaran sekali sahaja untuk membuang iklan selama-lamanya. Tiada langganan mingguan, bulanan atau tahunan."
+        "name": "Premium",
+        "price": "RM29.90",
+        "description": "Semua fungsi penukaran tersedia tanpa iklan."
       }
     ],
     "download": "https://github.com/EarnPlayApps/All-Convert-Admob/releases/download/allconvert-latest/app-release.apk"
