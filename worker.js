@@ -32,11 +32,20 @@ async function handle(req,env){
  }
  const receiptMatch=path.match(/^\/api\/orders\/([A-Z0-9-]+)\/receipt$/);
  if(receiptMatch&&req.method==="POST"){
+   const length=Number(req.headers.get("content-length")||0); if(length>6*1024*1024)return json({error:"Saiz permintaan terlalu besar."},413);
    const order=await env.DB.prepare("SELECT id,status FROM orders WHERE id=?").bind(receiptMatch[1]).first(); if(!order)return json({error:"Pesanan tidak ditemui."},404); if(order.status!=="PENDING")return json({error:"Pesanan ini tidak menerima resit baharu."},409);
    const form=await req.formData(), file=form.get("receipt"), ref=String(form.get("transactionRef")||"").trim().slice(0,100);
-   if(!ref||!(file instanceof File)||file.size<1||file.size>5*1024*1024||!["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type))return json({error:"Resit mesti JPG, PNG, WebP atau PDF (maksimum 5 MB) dan nombor rujukan wajib diisi."},400);
-   const key="receipts/"+order.id+"/"+id(); await env.FILES.put(key,file.stream(),{httpMetadata:{contentType:file.type}});
-   await env.DB.prepare("UPDATE orders SET receipt_key=?,transaction_ref=?,status='REVIEW',updated_at=? WHERE id=? AND status='PENDING'").bind(key,ref,new Date().toISOString(),order.id).run();
+   if(!ref||!(file instanceof File)||file.size<1||file.size>5*1024*1024)return json({error:"Resit mesti JPG, PNG, WebP atau PDF (maksimum 5 MB) dan nombor rujukan wajib diisi."},400);
+   const bytes=await file.arrayBuffer(), b=new Uint8Array(bytes), type=file.type;
+   const isJpeg=b.length>3&&b[0]===0xff&&b[1]===0xd8&&b[2]===0xff;
+   const isPng=b.length>8&&b[0]===0x89&&b[1]===0x50&&b[2]===0x4e&&b[3]===0x47&&b[4]===0x0d&&b[5]===0x0a&&b[6]===0x1a&&b[7]===0x0a;
+   const isWebp=b.length>12&&String.fromCharCode(...b.slice(0,4))==="RIFF"&&String.fromCharCode(...b.slice(8,12))==="WEBP";
+   const isPdf=b.length>5&&String.fromCharCode(...b.slice(0,5))==="%PDF-";
+   const actual=isJpeg?"image/jpeg":isPng?"image/png":isWebp?"image/webp":isPdf?"application/pdf":"";
+   if(!actual||type!==actual)return json({error:"Kandungan fail tidak sepadan dengan format resit yang dibenarkan."},400);
+   const key="receipts/"+order.id+"/"+id(); await env.FILES.put(key,bytes,{httpMetadata:{contentType:actual}});
+   const saved=await env.DB.prepare("UPDATE orders SET receipt_key=?,transaction_ref=?,status='REVIEW',updated_at=? WHERE id=? AND status='PENDING'").bind(key,ref,new Date().toISOString(),order.id).run();
+   if(!saved.meta?.changes){await env.FILES.delete(key);return json({error:"Pesanan telah dikemas kini. Muat semula status pesanan."},409)}
    return json({ok:true,status:"REVIEW",message:"Resit diterima untuk semakan. Ini belum bermaksud bayaran disahkan."})
  }
  const orderMatch=path.match(/^\/api\/orders\/([A-Z0-9-]+)$/);
