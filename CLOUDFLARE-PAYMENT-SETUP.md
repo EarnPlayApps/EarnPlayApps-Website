@@ -18,7 +18,7 @@ Only Smart Calculator Pro Lifetime is enabled in website checkout at RM9.90, one
 ## Manual payment process
 Create order → show official DuitNow QR and exact amount → customer pays → customer submits transaction reference and receipt → order becomes REVIEW → admin checks the actual incoming funds in the recipient account → admin approves/rejects.
 
-A receipt upload is never treated as proof of payment. Approval is the only action that marks an order PAID. The system creates an activation code, but the Smart Calculator Android app must separately implement secure code redemption before that code can remove ads in-app. This repository alone cannot update the installed APK.
+A receipt upload is never treated as proof of payment. Approval is the only action that marks an order PAID. The system creates and stores an activation code. The admin dashboard displays it to the protected admin so it can be sent manually to the customer by email. No automatic email delivery is configured. The Smart Calculator Android app must separately implement secure code redemption before that code can remove ads in-app. This repository alone cannot update the installed APK.
 
 ## Important deployment blockers
 - No real QR is included in the repository. Upload the correct company QR after deploying.
