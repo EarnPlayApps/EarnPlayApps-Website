@@ -1,0 +1,58 @@
+const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
+const id=()=>crypto.randomUUID();
+const money=(n)=>Number(n).toFixed(2);
+const PRODUCT={ "e-calculator":{name:"Smart Calculator Pro Lifetime",amount:9.90,currency:"MYR"} };
+async function admin(request,env){
+  const token=request.headers.get("CF-Access-Jwt-Assertion"); if(!token||!env.ACCESS_TEAM_DOMAIN||!env.ACCESS_AUD) return false;
+  try{
+    const [h,p,s]=token.split("."); const header=JSON.parse(atob(h.replace(/-/g,"+").replace(/_/g,"/"))); const payload=JSON.parse(atob(p.replace(/-/g,"+").replace(/_/g,"/")));
+    const issuer="https://"+env.ACCESS_TEAM_DOMAIN;
+    if(payload.iss!==issuer||!Array.isArray(payload.aud)||!payload.aud.includes(env.ACCESS_AUD)||payload.exp<Date.now()/1000) return false;
+    const jwks=await fetch(issuer+"/cdn-cgi/access/certs").then(r=>r.json());
+    const jwk=jwks.keys.find(k=>k.kid===header.kid); if(!jwk) return false;
+    const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
+    const sig=Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+    return crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,sig,new TextEncoder().encode(h+"."+p));
+  }catch{return false}
+}
+async function requireAdmin(req,env){return await admin(req,env)}
+async function handle(req,env){
+ const u=new URL(req.url), path=u.pathname;
+ if(req.method==="OPTIONS") return new Response(null,{status:204,headers:{"access-control-allow-origin":u.origin,"access-control-allow-methods":"GET,POST,PUT,OPTIONS","access-control-allow-headers":"content-type,cf-access-jwt-assertion"}});
+ if(path==="/api/health") return json({ok:true,service:"EarnPlayApps Pay",mode:"DuitNow QR · manual admin verification"});
+ if(path==="/api/payment/qr"&&req.method==="GET"){const obj=await env.FILES.get("payment/duitnow-qr");if(!obj)return json({error:"QR pembayaran belum dimuat naik oleh admin."},404);return new Response(obj.body,{headers:{"content-type":obj.httpMetadata?.contentType||"image/png","cache-control":"public, max-age=60"}})}
+ if(path==="/api/orders"&&req.method==="POST"){
+   const qr=await env.FILES.head("payment/duitnow-qr"); if(!qr)return json({error:"Checkout belum tersedia. QR DuitNow rasmi belum dikonfigurasi."},503);
+   let b;try{b=await req.json()}catch{return json({error:"Maklumat pesanan tidak sah."},400)}
+   const product=PRODUCT[b.productId]; if(!product)return json({error:"Produk ini belum dibuka untuk pembelian website."},400);
+   const email=String(b.email||"").trim().slice(0,180); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return json({error:"Masukkan e-mel yang sah untuk penerimaan kod Pro."},400);
+   const orderId="EPA-"+crypto.randomUUID().replace(/-/g,"").slice(0,12).toUpperCase();
+   await env.DB.prepare("INSERT INTO orders (id,product_id,product_name,amount,currency,customer_email,status,created_at) VALUES (?,?,?,?,?,?,?,?)").bind(orderId,b.productId,product.name,product.amount,product.currency,email,"PENDING",new Date().toISOString()).run();
+   return json({orderId,product:product.name,amount:money(product.amount),currency:"MYR",status:"PENDING",instructions:"Imbas QR DuitNow dan bayar jumlah tepat. Kemudian muat naik resit bersama nombor rujukan transaksi."},201)
+ }
+ const receiptMatch=path.match(/^\/api\/orders\/([A-Z0-9-]+)\/receipt$/);
+ if(receiptMatch&&req.method==="POST"){
+   const order=await env.DB.prepare("SELECT id,status FROM orders WHERE id=?").bind(receiptMatch[1]).first(); if(!order)return json({error:"Pesanan tidak ditemui."},404); if(order.status!=="PENDING")return json({error:"Pesanan ini tidak menerima resit baharu."},409);
+   const form=await req.formData(), file=form.get("receipt"), ref=String(form.get("transactionRef")||"").trim().slice(0,100);
+   if(!ref||!(file instanceof File)||file.size<1||file.size>5*1024*1024||!["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type))return json({error:"Resit mesti JPG, PNG, WebP atau PDF (maksimum 5 MB) dan nombor rujukan wajib diisi."},400);
+   const key="receipts/"+order.id+"/"+id(); await env.FILES.put(key,file.stream(),{httpMetadata:{contentType:file.type}});
+   await env.DB.prepare("UPDATE orders SET receipt_key=?,transaction_ref=?,status='REVIEW',updated_at=? WHERE id=? AND status='PENDING'").bind(key,ref,new Date().toISOString(),order.id).run();
+   return json({ok:true,status:"REVIEW",message:"Resit diterima untuk semakan. Ini belum bermaksud bayaran disahkan."})
+ }
+ const orderMatch=path.match(/^\/api\/orders\/([A-Z0-9-]+)$/);
+ if(orderMatch&&req.method==="GET"){const o=await env.DB.prepare("SELECT id,product_name,amount,currency,status,created_at,updated_at,activation_code FROM orders WHERE id=?").bind(orderMatch[1]).first();return o?json(o):json({error:"Pesanan tidak ditemui."},404)}
+ if(path.startsWith("/api/admin/")){
+   if(!await requireAdmin(req,env))return json({error:"Akses admin tidak dibenarkan. Log masuk melalui Cloudflare Access."},401);
+   if(path==="/api/admin/orders"&&req.method==="GET"){const {results}=await env.DB.prepare("SELECT id,product_id,product_name,amount,currency,customer_email,status,transaction_ref,receipt_key,created_at FROM orders ORDER BY created_at DESC LIMIT 200").all();return json({orders:results})}
+   const act=path.match(/^\/api\/admin\/orders\/([A-Z0-9-]+)\/(approve|reject)$/);
+   if(act&&req.method==="POST"){
+     const [_,oid,decision]=act; const o=await env.DB.prepare("SELECT * FROM orders WHERE id=?").bind(oid).first(); if(!o)return json({error:"Pesanan tidak ditemui."},404); if(!["PENDING","REVIEW"].includes(o.status))return json({error:"Status pesanan tidak boleh diubah."},409);
+     if(decision==="approve"){const code="EPA-PRO-"+crypto.randomUUID().replace(/-/g,"").slice(0,16).toUpperCase();await env.DB.prepare("UPDATE orders SET status='PAID',activation_code=?,updated_at=? WHERE id=?").bind(code,new Date().toISOString(),oid).run();return json({ok:true,status:"PAID",activationCode:code,notice:"Bayaran ditandakan PAID oleh admin. Kod ini belum disambungkan ke aplikasi sehingga aplikasi melaksanakan API penebusan."})}
+     await env.DB.prepare("UPDATE orders SET status='REJECTED',updated_at=? WHERE id=?").bind(new Date().toISOString(),oid).run();return json({ok:true,status:"REJECTED"})
+   }
+   if(path==="/api/admin/qr"&&req.method==="PUT"){const f=await req.formData(),file=f.get("qr");if(!(file instanceof File)||file.size>3*1024*1024||!["image/png","image/jpeg","image/webp"].includes(file.type))return json({error:"Muat naik QR PNG/JPG/WebP, maksimum 3 MB."},400);await env.FILES.put("payment/duitnow-qr",file.stream(),{httpMetadata:{contentType:file.type}});return json({ok:true,message:"QR DuitNow disimpan."})}
+   if(path.startsWith("/api/admin/receipt/")&&req.method==="GET"){const key=decodeURIComponent(path.slice("/api/admin/receipt/".length));if(!key.startsWith("receipts/"))return json({error:"Not found"},404);const obj=await env.FILES.get(key);return obj?new Response(obj.body,{headers:{"content-type":obj.httpMetadata?.contentType||"application/octet-stream","cache-control":"no-store"}}):json({error:"Resit tidak ditemui."},404)}
+ }
+ return env.ASSETS.fetch(req);
+}
+export default {async fetch(request,env){try{return await handle(request,env)}catch(e){return json({error:"Ralat sistem. Sila cuba semula."},500)}}};
