@@ -20,7 +20,7 @@ async function handle(req,env){
  const u=new URL(req.url), path=u.pathname;
  if(req.method==="OPTIONS") return new Response(null,{status:204,headers:{"access-control-allow-origin":u.origin,"access-control-allow-methods":"GET,POST,PUT,OPTIONS","access-control-allow-headers":"content-type,cf-access-jwt-assertion"}});
  if(path==="/api/health") return json({ok:true,service:"EarnPlayApps Pay",mode:"DuitNow QR · manual admin verification"});
- if(path==="/api/payment/qr"&&req.method==="GET"){const obj=await env.FILES.get("payment/duitnow-qr");if(!obj)return json({error:"QR pembayaran belum dimuat naik oleh admin."},404);return new Response(obj.body,{headers:{"content-type":obj.httpMetadata?.contentType||"image/png","cache-control":"public, max-age=60"}})}
+ if(path==="/api/payment/qr"&&(req.method==="GET"||req.method==="HEAD")){const obj=await env.FILES.get("payment/duitnow-qr");if(!obj)return json({error:"QR pembayaran belum dimuat naik oleh admin."},404);return new Response(req.method==="HEAD"?null:obj.body,{headers:{"content-type":obj.httpMetadata?.contentType||"image/png","cache-control":"public, max-age=60"}})}
  if(path==="/api/orders"&&req.method==="POST"){
    const qr=await env.FILES.head("payment/duitnow-qr"); if(!qr)return json({error:"Checkout belum tersedia. QR DuitNow rasmi belum dikonfigurasi."},503);
    let b;try{b=await req.json()}catch{return json({error:"Maklumat pesanan tidak sah."},400)}
