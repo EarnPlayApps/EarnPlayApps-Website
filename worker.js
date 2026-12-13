@@ -18,10 +18,12 @@ async function admin(request,env){
 async function requireAdmin(req,env){return await admin(req,env)}
 async function handle(req,env){
  const u=new URL(req.url), path=u.pathname;
- if(req.method==="OPTIONS") return new Response(null,{status:204,headers:{"access-control-allow-origin":u.origin,"access-control-allow-methods":"GET,POST,PUT,OPTIONS","access-control-allow-headers":"content-type,cf-access-jwt-assertion"}});
+ if(["POST","PUT","DELETE"].includes(req.method)){const origin=req.headers.get("Origin");if(origin&&origin!==u.origin)return json({error:"Permintaan silang domain tidak dibenarkan."},403);}
  if(path==="/api/health") return json({ok:true,service:"EarnPlayApps Pay",mode:"DuitNow QR · manual admin verification"});
  if(path==="/api/payment/qr"&&(req.method==="GET"||req.method==="HEAD")){const obj=await env.FILES.get("payment/duitnow-qr");if(!obj)return json({error:"QR pembayaran belum dimuat naik oleh admin."},404);return new Response(req.method==="HEAD"?null:obj.body,{headers:{"content-type":obj.httpMetadata?.contentType||"image/png","cache-control":"public, max-age=60"}})}
  if(path==="/api/orders"&&req.method==="POST"){
+   const length=Number(req.headers.get("content-length")||0);if(length>16*1024)return json({error:"Maklumat pesanan terlalu besar."},413);
+   if(!req.headers.get("content-type")?.includes("application/json"))return json({error:"Format permintaan tidak sah."},415);
    const qr=await env.FILES.head("payment/duitnow-qr"); if(!qr)return json({error:"Checkout belum tersedia. QR DuitNow rasmi belum dikonfigurasi."},503);
    let b;try{b=await req.json()}catch{return json({error:"Maklumat pesanan tidak sah."},400)}
    const product=PRODUCT[b.productId]; if(!product)return json({error:"Produk ini belum dibuka untuk pembelian website."},400);
@@ -32,6 +34,7 @@ async function handle(req,env){
  }
  const receiptMatch=path.match(/^\/api\/orders\/([A-Z0-9-]+)\/receipt$/);
  if(receiptMatch&&req.method==="POST"){
+   if(!req.headers.get("content-type")?.toLowerCase().startsWith("multipart/form-data;"))return json({error:"Format muat naik resit tidak sah."},415);
    const length=Number(req.headers.get("content-length")||0); if(length>6*1024*1024)return json({error:"Saiz permintaan terlalu besar."},413);
    const order=await env.DB.prepare("SELECT id,status FROM orders WHERE id=?").bind(receiptMatch[1]).first(); if(!order)return json({error:"Pesanan tidak ditemui."},404); if(order.status!=="PENDING")return json({error:"Pesanan ini tidak menerima resit baharu."},409);
    const form=await req.formData(), file=form.get("receipt"), ref=String(form.get("transactionRef")||"").trim().slice(0,100);
