@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS orders (
  transaction_ref TEXT,
  receipt_key TEXT,
  activation_code TEXT UNIQUE,
+ redeemed_device_hash TEXT,
+ redeemed_at TEXT,
  created_at TEXT NOT NULL,
  updated_at TEXT
 );
