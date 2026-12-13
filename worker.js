@@ -65,6 +65,23 @@ async function handle(req,env){
  }
  const orderMatch=path.match(/^\/api\/orders\/([A-Z0-9-]+)$/);
  if(orderMatch&&req.method==="GET"){if(await rateLimited(req,env,"order-status",30,60))return json({error:"Terlalu banyak semakan status. Cuba lagi sebentar lagi."},429);const o=await env.DB.prepare("SELECT id,product_name,amount,currency,status,created_at,updated_at FROM orders WHERE id=?").bind(orderMatch[1]).first();return o?json(o):json({error:"Pesanan tidak ditemui."},404)}
+ if(path==="/api/redeem"&&req.method==="POST"){
+   if(await rateLimited(req,env,"redeem-code",5,600))return json({error:"Terlalu banyak percubaan kod. Cuba lagi kemudian."},429);
+   const length=Number(req.headers.get("content-length")||0);if(length>4096)return json({error:"Permintaan terlalu besar."},413);
+   if(!req.headers.get("content-type")?.includes("application/json"))return json({error:"Format permintaan tidak sah."},415);
+   let b;try{b=await req.json()}catch{return json({error:"Maklumat kod tidak sah."},400)}
+   const code=String(b.code||"").trim().toUpperCase(),device=String(b.deviceId||"").trim();
+   if(!/^EPA-PRO-[A-F0-9]{16}$/.test(code)||!/^[0-9a-fA-F-]{36}$/.test(device))return json({error:"Kod atau peranti tidak sah."},400);
+   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(device));
+   const deviceHash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+   const order=await env.DB.prepare("SELECT id,status,redeemed_device_hash FROM orders WHERE activation_code=?").bind(code).first();
+   if(!order||order.status!=="PAID")return json({error:"Kod tidak sah atau belum diluluskan."},404);
+   if(order.redeemed_device_hash&&order.redeemed_device_hash!==deviceHash)return json({error:"Kod ini telah digunakan pada peranti lain. Hubungi sokongan EarnPlayApps."},409);
+   const now=new Date().toISOString();
+   const saved=await env.DB.prepare("UPDATE orders SET redeemed_device_hash=COALESCE(redeemed_device_hash,?),redeemed_at=COALESCE(redeemed_at,?),updated_at=? WHERE id=? AND status='PAID' AND (redeemed_device_hash IS NULL OR redeemed_device_hash=?)").bind(deviceHash,now,now,order.id,deviceHash).run();
+   if(!saved.meta?.changes)return json({error:"Kod telah ditebus pada peranti lain."},409);
+   return json({ok:true,status:"ACTIVE",message:"Smart Calculator Pro Lifetime berjaya diaktifkan pada peranti ini."});
+ }
  if(path.startsWith("/api/admin/")){
    if(!await requireAdmin(req,env))return json({error:"Akses admin tidak dibenarkan. Log masuk melalui Cloudflare Access."},401);
    if(path==="/api/admin/orders"&&req.method==="GET"){const {results}=await env.DB.prepare("SELECT id,product_id,product_name,amount,currency,customer_email,status,transaction_ref,receipt_key,activation_code,created_at FROM orders ORDER BY created_at DESC LIMIT 200").all();return json({orders:results})}
