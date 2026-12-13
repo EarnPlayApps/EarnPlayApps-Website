@@ -1,0 +1,7 @@
+# Keep Worker implementation and deployment-only files out of public static assets
+worker.js
+schema.sql
+wrangler.toml
+CLOUDFLARE-PAYMENT-SETUP.md
+README.md
+.git/
