@@ -103,13 +103,14 @@ function renderPricing(app) {
           const isFree = plan.name === "Free";
           const price = isFree ? "RM0" : (plan.lifetime || "Harga akan diumumkan");
           const period = isFree ? "Percuma · Muat turun terus" : "Bayaran sekali sahaja · Buang iklan selama-lamanya";
+          const proEnabled = app.id === "e-calculator";
           const action = isFree
             ? (freeDownload ? `<a class="plan-action plan-action-free" href="${freeDownload}" rel="noopener">FREE DOWNLOAD <span>↓</span></a>` : '<span class="plan-action plan-action-disabled" aria-disabled="true">FREE APK BELUM TERSEDIA</span>')
-            : '<span class="plan-action plan-action-disabled" aria-disabled="true">PEMBELIAN PRO BELUM DIBUKA</span>';
+            : (proEnabled ? '<a class="plan-action plan-action-free" href="checkout.html">BELI PRO LIFETIME <span>→</span></a>' : '<span class="plan-action plan-action-disabled" aria-disabled="true">PEMBELIAN WEBSITE BELUM DIBUKA</span>');
           return `<article class="pricing-card ${isFree ? "pricing-free" : "pricing-pro"}"><span class="plan-name">${escapeHTML(isFree ? "FREE VERSION" : plan.name.toUpperCase())}</span><strong class="plan-price">${priceText(price)}</strong><small class="plan-period">${period}</small><p>${escapeHTML(plan.description)}</p>${action}</article>`;
         }).join("")}
       </div>
-      <p class="pricing-disclaimer">Pembelian Pro belum dibuka sementara integrasi pembayaran disiapkan.</p>
+      <p class="pricing-disclaimer">Smart Calculator Pro boleh dibeli melalui DuitNow apabila QR rasmi telah dikonfigurasi. Produk lain belum dibuka untuk pembelian website.</p>
     </section>`;
 }
 
