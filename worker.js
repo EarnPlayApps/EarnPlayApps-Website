@@ -7,7 +7,7 @@ async function admin(request,env){
   try{
     const [h,p,s]=token.split("."); const header=JSON.parse(atob(h.replace(/-/g,"+").replace(/_/g,"/"))); const payload=JSON.parse(atob(p.replace(/-/g,"+").replace(/_/g,"/")));
     const issuer="https://"+env.ACCESS_TEAM_DOMAIN;
-    if(payload.iss!==issuer||!Array.isArray(payload.aud)||!payload.aud.includes(env.ACCESS_AUD)||payload.exp<Date.now()/1000) return false;
+    if(header.alg!=="RS256"||payload.iss!==issuer||!Array.isArray(payload.aud)||!payload.aud.includes(env.ACCESS_AUD)||payload.exp<Date.now()/1000) return false;
     const jwks=await fetch(issuer+"/cdn-cgi/access/certs").then(r=>r.json());
     const jwk=jwks.keys.find(k=>k.kid===header.kid); if(!jwk) return false;
     const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
@@ -47,7 +47,7 @@ async function handle(req,env){
    const act=path.match(/^\/api\/admin\/orders\/([A-Z0-9-]+)\/(approve|reject)$/);
    if(act&&req.method==="POST"){
      const [_,oid,decision]=act; const o=await env.DB.prepare("SELECT * FROM orders WHERE id=?").bind(oid).first(); if(!o)return json({error:"Pesanan tidak ditemui."},404); if(!["PENDING","REVIEW"].includes(o.status))return json({error:"Status pesanan tidak boleh diubah."},409);
-     if(decision==="approve"){const code="EPA-PRO-"+crypto.randomUUID().replace(/-/g,"").slice(0,16).toUpperCase();await env.DB.prepare("UPDATE orders SET status='PAID',activation_code=?,updated_at=? WHERE id=?").bind(code,new Date().toISOString(),oid).run();return json({ok:true,status:"PAID",activationCode:code,notice:"Bayaran ditandakan PAID oleh admin. Kod ini belum disambungkan ke aplikasi sehingga aplikasi melaksanakan API penebusan."})}
+     if(decision==="approve"){if(o.status!=="REVIEW"||!o.receipt_key||!o.transaction_ref)return json({error:"Luluskan hanya selepas resit dan rujukan transaksi diterima serta duit disahkan dalam akaun penerima."},409);const code="EPA-PRO-"+crypto.randomUUID().replace(/-/g,"").slice(0,16).toUpperCase();await env.DB.prepare("UPDATE orders SET status='PAID',activation_code=?,updated_at=? WHERE id=?").bind(code,new Date().toISOString(),oid).run();return json({ok:true,status:"PAID",activationCode:code,notice:"Bayaran ditandakan PAID oleh admin. Kod ini belum disambungkan ke aplikasi sehingga aplikasi melaksanakan API penebusan."})}
      await env.DB.prepare("UPDATE orders SET status='REJECTED',updated_at=? WHERE id=?").bind(new Date().toISOString(),oid).run();return json({ok:true,status:"REJECTED"})
    }
    if(path==="/api/admin/qr"&&req.method==="PUT"){const f=await req.formData(),file=f.get("qr");if(!(file instanceof File)||file.size>3*1024*1024||!["image/png","image/jpeg","image/webp"].includes(file.type))return json({error:"Muat naik QR PNG/JPG/WebP, maksimum 3 MB."},400);await env.FILES.put("payment/duitnow-qr",file.stream(),{httpMetadata:{contentType:file.type}});return json({ok:true,message:"QR DuitNow disimpan."})}
