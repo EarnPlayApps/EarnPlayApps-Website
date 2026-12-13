@@ -40,7 +40,7 @@ async function handle(req,env){
    return json({ok:true,status:"REVIEW",message:"Resit diterima untuk semakan. Ini belum bermaksud bayaran disahkan."})
  }
  const orderMatch=path.match(/^\/api\/orders\/([A-Z0-9-]+)$/);
- if(orderMatch&&req.method==="GET"){const o=await env.DB.prepare("SELECT id,product_name,amount,currency,status,created_at,updated_at,activation_code FROM orders WHERE id=?").bind(orderMatch[1]).first();return o?json(o):json({error:"Pesanan tidak ditemui."},404)}
+ if(orderMatch&&req.method==="GET"){const o=await env.DB.prepare("SELECT id,product_name,amount,currency,status,created_at,updated_at FROM orders WHERE id=?").bind(orderMatch[1]).first();return o?json(o):json({error:"Pesanan tidak ditemui."},404)}
  if(path.startsWith("/api/admin/")){
    if(!await requireAdmin(req,env))return json({error:"Akses admin tidak dibenarkan. Log masuk melalui Cloudflare Access."},401);
    if(path==="/api/admin/orders"&&req.method==="GET"){const {results}=await env.DB.prepare("SELECT id,product_id,product_name,amount,currency,customer_email,status,transaction_ref,receipt_key,created_at FROM orders ORDER BY created_at DESC LIMIT 200").all();return json({orders:results})}
