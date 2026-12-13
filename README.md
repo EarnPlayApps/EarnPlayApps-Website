@@ -1,26 +1,29 @@
-# EarnPlayApps Website
+# EarnPlayApps Official Website
 
-Mobile-first official studio website starter.
+Mobile-first official company website and app catalogue.
 
-## Deploy with Cloudflare Pages
-1. In Cloudflare Dashboard, open **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Select `EarnPlayApps/EarnPlayApps-Website`.
-3. Production branch: `main`.
-4. Framework preset: **None**.
-5. Build command: leave blank.
-6. Build output directory: `/` (repository root).
-7. Deploy.
+## Hosting and payment architecture
+- Cloudflare Worker serves the website and the payment API.
+- Cloudflare D1 stores order and payment status records.
+- Cloudflare R2 stores the official DuitNow QR and customer payment receipts.
+- Cloudflare Access protects the admin page and admin API.
 
-## Before public launch
-- Upload verified APKs and set their paths in `apps.json`.
-- Add final app icons, screenshots, version numbers and release notes.
-- Replace draft Privacy Policy and Terms with accurate reviewed documents.
-- Add and verify the official support email.
-- Test every page and download link on mobile.
-- Keep checkout disabled until the approved payment provider integration, webhook verification, order database, refunds and secure digital delivery are implemented and tested.
+See [CLOUDFLARE-PAYMENT-SETUP.md](CLOUDFLARE-PAYMENT-SETUP.md) for resource creation, bindings and deployment steps.
 
-The live product catalogue and each product's availability/download link are defined in `apps.json`. Checkout remains disabled until the automated payment integration is completed.
+## Website checkout policy
+- Website checkout uses DuitNow QR only.
+- Payment verification is manual: an admin must verify the incoming funds in the recipient account before approving an order.
+- A receipt upload is not proof of payment.
+- Smart Calculator Pro Lifetime is the only website purchase enabled in the current implementation, at RM9.90 one-time.
+- Other products remain unavailable for website purchase until their final price and fulfilment process are confirmed.
+- No weekly, monthly or yearly subscription checkout is provided.
 
+## Before opening live checkout
+1. Create and bind the D1 database and R2 bucket.
+2. Configure Cloudflare Access for `/admin.html` and `/api/admin/*`.
+3. Set the Access team domain and audience values as Worker variables.
+4. Upload the verified company DuitNow QR through the protected Admin page.
+5. Test order creation, receipt submission, admin review, rejection, approval and status lookup.
+6. Integrate activation-code redemption into the Smart Calculator Android app before promising automatic in-app Pro activation.
 
-## App monetization
-All Convert, QR Scanner and Smart Calculator use Free with ads or Pro as a one-time payment to remove ads permanently. There are no weekly, monthly or yearly subscriptions. Checkout remains closed until secure payment verification and digital fulfillment are implemented and tested.
+Do not commit credentials, Access tokens, private keys or customer receipts to GitHub.
