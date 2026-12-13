@@ -52,7 +52,7 @@ async function handle(req,env){
  if(orderMatch&&req.method==="GET"){const o=await env.DB.prepare("SELECT id,product_name,amount,currency,status,created_at,updated_at FROM orders WHERE id=?").bind(orderMatch[1]).first();return o?json(o):json({error:"Pesanan tidak ditemui."},404)}
  if(path.startsWith("/api/admin/")){
    if(!await requireAdmin(req,env))return json({error:"Akses admin tidak dibenarkan. Log masuk melalui Cloudflare Access."},401);
-   if(path==="/api/admin/orders"&&req.method==="GET"){const {results}=await env.DB.prepare("SELECT id,product_id,product_name,amount,currency,customer_email,status,transaction_ref,receipt_key,created_at FROM orders ORDER BY created_at DESC LIMIT 200").all();return json({orders:results})}
+   if(path==="/api/admin/orders"&&req.method==="GET"){const {results}=await env.DB.prepare("SELECT id,product_id,product_name,amount,currency,customer_email,status,transaction_ref,receipt_key,activation_code,created_at FROM orders ORDER BY created_at DESC LIMIT 200").all();return json({orders:results})}
    const act=path.match(/^\/api\/admin\/orders\/([A-Z0-9-]+)\/(approve|reject)$/);
    if(act&&req.method==="POST"){
      const [_,oid,decision]=act; const o=await env.DB.prepare("SELECT * FROM orders WHERE id=?").bind(oid).first(); if(!o)return json({error:"Pesanan tidak ditemui."},404); if(!["PENDING","REVIEW"].includes(o.status))return json({error:"Status pesanan tidak boleh diubah."},409);
