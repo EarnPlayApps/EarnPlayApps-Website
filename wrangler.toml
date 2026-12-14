@@ -1,0 +1,22 @@
+name = "earnplayapps-website"
+main = "worker.js"
+compatibility_date = "2026-12-13"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "earnplayapps-payments"
+database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "earnplayapps-payment-files"
+
+[vars]
+# Set ACCESS_TEAM_DOMAIN and ACCESS_AUD as Worker secrets/vars after creating the Cloudflare Access application.
